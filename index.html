@@ -1107,7 +1107,7 @@ function ensureSet(){const wk=S.wk;if(!wk)return;wk.set=wk.set||{};wk.aiQ=wk.aiQ
   else if(wk.aiQ[id]==null)wk.aiQ[id]=+clamp(.73+(t.perf-80)*.006+gauss()*.1,.35,1).toFixed(3)}))}
 function setQOf(id){const wk=S.wk;if(!wk)return .7;const d=S.drivers[id];if(d.team!=='usr')return wk.aiQ&&wk.aiQ[id]!=null?wk.aiQ[id]:.75;const x=wk.set&&wk.set[id];if(!x)return .7;return x.q!=null?x.q:setQ(x.s,x.ideal)}
 /* 드라이버 단위 주말 보정: 셋업 완성도 + 서킷 궁합 (+예선은 원랩 특성) */
-function drvBonus(id,ses){const wk=S.wk;if(!wk)return 0;const d=S.drivers[id];return (setQOf(id)-.7)*5+affOf(d,wk.track)+(ses==='q'?dtrOf(d).q*.6:0)+mgDrvBonus(id)}
+function drvBonus(id,ses){const wk=S.wk;if(!wk)return 0;const d=S.drivers[id];if(d.sfY!==S.year){d.sfY=S.year;d.sf=+clamp(gauss()*.7,-1.4,1.4).toFixed(2)}return (d.sf||0)+(d.mf||0)+(setQOf(id)-.7)*5+affOf(d,wk.track)+(ses==='q'?dtrOf(d).q*.6:0)+mgDrvBonus(id)}
 /* 결승 타이어 마모 배율: 드라이버 관리 능력 · 셋업이 나쁘면 마모 증가 · 팀 차량 특성 */
 function drvTm(id){const d=S.drivers[id],t=teamById(d.team);return (1-.04*dtrOf(d).ty)*(1+(.7-setQOf(id))*.15)*(1-.02*(profOf(t).ty||0))}
 const DIFF={
@@ -1248,7 +1248,7 @@ function fpBonus(t,ses){const f=S.wk&&S.wk.fp;if(!f||!f.done)return 0;let b=f.co
  if(fpHas('quali')&&ses==='q')b+=.35;if(fpHas('long')&&ses==='r')b+=.1;return b}
 function wkPerf(t,ses){const wk=S.wk;let p=perfOf(t);if(!wk)return p;return p+trackMod(t,wk.track)+((wk.form||{})[t.id]||0)+(t.user?fpBonus(t,ses):0)}
 /* 라이벌의 타이어·에너지·피트 기술 (보통 이상: 상위 팀일수록 성숙) */
-function rivTech(t){if(!DF().par)return{crew:2,tm:1,batR:1};const p=t.perf;return{crew:2+clamp(Math.round((p-84)/4),0,3),tm:1-.05*clamp(Math.round((p-85)/3.5),0,3),batR:1+.2*clamp(Math.round((p-87)/4),0,2)}}
+function rivTech(t){if(!DF().par)return{crew:2,tm:1,batR:1};const P=philOf(t);return{crew:P.crew,tm:P.tm,batR:P.bat}}
 function weekPreviewHTML(tr){const ut=userTeam();const ord=S.teams.map(t=>({t,p:perfOf(t)+trackMod(t,tr.id)})).sort((a,b)=>b.p-a.p);const um=trackMod(ut,tr.id);
  const nw=rnewsFor(S.year,S.cur+1);
  return `<div class="muted" style="font-size:13px;margin-top:6px">강세 예상: ${ord.slice(0,3).map(x=>esc(x.t.user?teamDisp():x.t.name)).join(' · ')} · 우리 차 궁합 <b style="color:${um>.05?'var(--good)':um<-.05?'var(--bad)':'var(--fg)'}">${um>=0?'+':''}${um.toFixed(1)}</b> · 그리드 내 예상 P${ord.findIndex(x=>x.t.user)+1}</div>${nw.length?`<div class="muted" style="font-size:13px">업그레이드 투입: ${nw.map(n=>esc(teamById(n.t).name)+' '+esc(n.part)+(n.k?' ('+PKN[n.k]+')':'')).join(' · ')}</div>`:''}`}
@@ -1404,14 +1404,46 @@ function slotsLeft(){return Math.max(0,(DF().cap||2)-(S.proj||[]).length)}
 function needRounds(u,rk){const sc=clamp(S.cal.length/24,.5,1);return Math.max(1,Math.round((u.rd+RISK[rk].dr)*sc)-facRd())}
 function expOf(id){return (S.dexp||{})[id]||0}
 function riskNow(id,rk){const R=RISK[rk],e=expOf(id),dm=desMul();return{mu:R.mu,sd:R.sd/(1+.12*e)*dm,fail:R.fail*Math.pow(.88,e)*dm}}
+/* ---- 라이벌 개발 AI: 팀마다 개발 철학이 있고, 예산(풍동 시간 차등)·리스크 안에서 프로젝트를 골라 진행한다 ----
+   · 풍동 시간: 컨스트럭터 순위에 따라 P1 70% → 최하위 115% (실제 F1 ATR 차등과 같은 방향)
+   · 프로젝트: 2~4라운드 설계 → 결과 판정(리스크가 높을수록 기대치↑·실패 확률↑) → 성능·코너 프로필 반영
+   · 성능 91 이상은 체감(우리 팀과 같은 원리), 2~4위가 선두 사정권이면 추격 개발 총력
+   · 시즌 후반 가망 없는 팀(또는 여유 있는 선두)은 내년 차로 자원 전환 → 다음 시즌 시작 성능에 반영 */
+const PHIL={mcl:{n:'타이어·저속 코너 특화',risk:.35,fk:['lo','mi'],crew:4,tm:.94,bat:1.1,ny:.6},
+ mer:{n:'보수적 · 직선·신뢰성 우선',risk:.2,fk:['st','hi'],crew:3,tm:.97,bat:1.15,ny:.6},
+ rbr:{n:'공격적 개발 · 고속 코너',risk:.6,fk:['hi','st'],crew:4,tm:.98,bat:1.15,ny:.6},
+ fer:{n:'파워·예선 일발형',risk:.45,fk:['st','lo'],crew:3,tm:.99,bat:1.2,ny:.6},
+ wil:{n:'장기 재건 · 내년 차 조기 전환',risk:.4,fk:['st'],crew:3,tm:1,bat:1,ny:.4},
+ ast:{n:'대규모 투자 · 공격적',risk:.55,fk:['lo','mi'],crew:2,tm:1,bat:1.05,ny:.5},
+ rb:{n:'모기업 기술 공유',risk:.4,fk:['hi'],crew:3,tm:1,bat:1,ny:.55},
+ has:{n:'저예산 실속형',risk:.3,fk:[],crew:2,tm:.98,bat:1,ny:.5},
+ aud:{n:'워크스 전환 · 장기 투자',risk:.45,fk:['st'],crew:2,tm:1,bat:1.05,ny:.4},
+ alp:{n:'방향 재정립 중',risk:.5,fk:[],crew:2,tm:1,bat:1,ny:.45},
+ cad:{n:'신생 · 데이터 축적',risk:.35,fk:[],crew:2,tm:1.01,bat:1,ny:.45}};
+const philOf=t=>PHIL[t.id]||{n:'중위권 실속형',risk:.4,fk:[],crew:2,tm:1,bat:1,ny:.5};
 function rivalDev(){const df=DF();const riv=S.teams.filter(t=>!t.user);const up=perfOf(userTeam());const sc=24/Math.max(6,S.cal.length);
- const ord=riv.slice().sort((a,b)=>b.perf-a.perf);const news=[];const stt=standings().tm;const atr=id=>.65+.7*(stt.findIndex(x=>x.id===id))/Math.max(1,stt.length-1);
- ord.forEach((t,i)=>{if(t.dvY!==S.year){t.dvY=S.year;t.dv=+clamp(1+gauss()*.4,.4,1.9).toFixed(2)}/* 팀마다 시즌 개발 속도가 다르다 */
-  const rg=S.mg&&S.mg.reg&&S.year===S.mg.reg.next-1?1-(S.mg.reg.ai[t.id]==null?.3:S.mg.reg.ai[t.id])*.8:1;
-  let g=atr(t.id)*t.dv*rg*(rnd()*.05*df.riv+(up>90&&i<5?df.cat*Math.max(0,up-t.perf):0))*sc;
-  if(rnd()<(.05+.016*i)*df.riv*t.dv*Math.sqrt(sc)){let sz=+((.45+rnd()*.75)*(1+i*.03)*Math.sqrt(sc)).toFixed(2);const fail=rnd()<.14;if(fail)sz=-+(.15+rnd()*.3).toFixed(2);g+=sz;
-   const pf=profOf(t),k=pick(PK);pf[k]=+clamp((pf[k]||0)+(fail?-.3:.4+rnd()*.7),-5,6).toFixed(2);news.push({t:t.id,part:pick(RPK),sz,fail,k})}
-  t.perf=Math.min(97.5,t.perf+g*clamp((97.5-t.perf)/5,.15,1))});
+ const stt=standings().tm;const n=stt.length;const done=S.cur+1,len=S.cal.length,prog=done/len,remR=Math.max(0,len-done);const news=[];
+ const rankOf=id=>Math.max(0,stt.findIndex(x=>x.id===id));const leadPts=stt[0].pts;
+ riv.forEach(t=>{const P=philOf(t);
+  if(t.dvY!==S.year){t.dvY=S.year;t.dv=+clamp(1+gauss()*.22,.6,1.45).toFixed(2);t.pj=null}
+  const rk=rankOf(t.id);const atr=.70+.45*rk/Math.max(1,n-1);
+  const regShift=S.mg&&S.mg.reg&&S.year===S.mg.reg.next-1?(S.mg.reg.ai[t.id]==null?.3:S.mg.reg.ai[t.id]):0;
+  const gap=leadPts-stt[rk].pts;const alive=rk===0||gap<remR*14;
+  let shift=regShift;if(prog>P.ny&&!alive)shift=Math.max(shift,.5+.35*(prog-P.ny)/Math.max(.05,1-P.ny));
+  if(rk===0&&prog>.7&&stt[1]&&leadPts-stt[1].pts>remR*12)shift=Math.max(shift,.4);
+  t.shift=+shift.toFixed(2);
+  const chase=rk>0&&rk<=3&&alive&&prog>.15?1.25:1;
+  const dim=clamp((97.5-t.perf)/6,.12,1)*(t.perf>91?Math.exp(-(t.perf-91)/5):1);
+  if(!t.pj){const k=P.fk.length&&rnd()<.6?pick(P.fk):pick(PK);const r=Math.max(1,Math.round((2+Math.floor(rnd()*3))/Math.sqrt(sc)));t.pj={k,left:r,need:r,part:pick(RPK)}}
+  t.pj.left--;
+  let g=atr*t.dv*dim*chase*(1-shift)*rnd()*.05*df.riv*sc;
+  if(up>90&&rk<5)g+=df.cat*Math.max(0,up-t.perf)*(1-shift);
+  if(t.pj.left<=0){const pj=t.pj;t.pj=null;const fail=rnd()<.08+.18*P.risk;
+   const sz=fail?-+(.1+rnd()*.25).toFixed(2):+((.12+rnd()*.26)*(1+P.risk*.6)*atr*t.dv*dim*chase*df.riv*Math.sqrt(sc)).toFixed(2);
+   const inS=fail?sz:+(sz*(1-shift)).toFixed(2),toN=fail?0:sz*shift;t.nyb=+((t.nyb||0)+toN*.85).toFixed(2);g+=inS;
+   const pf=profOf(t);pf[pj.k]=+clamp((pf[pj.k]||0)+(fail?-.3:.3+rnd()*.6)*(1-shift*.5),-5,6).toFixed(2);
+   if(fail||inS>=.05)news.push({t:t.id,part:pj.part,sz:inS,fail,k:pj.k});else if(toN>.1&&rnd()<.6)news.push({t:t.id,part:'내년 차 개발로 자원 전환',sz:0,fail:false,k:null,ny:1})}
+  t.perf=Math.min(97,+(t.perf+g).toFixed(3))});
  S.rnews=S.rnews||[];news.forEach(n=>S.rnews.unshift({...n,y:S.year,r:S.cur+2}));if(S.rnews.length>40)S.rnews.length=40;return news}
 const rnewsFor=(y,r)=>(S.rnews||[]).filter(n=>n.y===y&&n.r===r);
 const RET_T={id:'ret',name:'은퇴·무소속',color:'#5a5f6a',perf:0,rel:0,drivers:[]};
@@ -1737,7 +1769,7 @@ function viewOverview(m){
    ${P.active.length?`<div class="spwall">${P.active.slice().sort((a,b)=>SLOT_ORDER.indexOf(a.slot)-SLOT_ORDER.indexOf(b.slot)).map(a=>`<div class="spw">${sponLogo(spById(a.sid),a.slot==='title'?'big':'')}<div class="bar"><i style="width:${a.sat}%;background:${satCol(a.sat)}"></i></div><small class="muted">${SLOTS[a.slot].n} · ${a.left}R 남음 · +${a.pay}/R</small></div>`).join('')}</div>`
    :`<p class="muted" style="margin:0 0 10px;font-size:13px">차에 아직 로고가 없습니다. 스폰서와 계약하면 리버리와 중계 화면에 브랜드가 올라가고 레이스마다 예산이 들어옵니다.</p>${P.offers.slice(0,3).map(o=>`<div class="spl-r">${sponLogo(spById(o.sid))}<small class="muted">${TIER[o.tier].n} · +${o.bonus} 계약금</small></div>`).join('')}`}
   </div></section>
-  <section class="card"><header>패독 개발 소식<span class="sp"></span><small class="muted">${S.year}</small></header><div class="body">${(S.rnews||[]).filter(n=>n.y===S.year).length?`<ul class="rnl">${S.rnews.filter(n=>n.y===S.year).slice(0,6).map(n=>{const t=teamById(n.t);return `<li><span class="num muted">R${n.r}</span><span class="stripe" style="background:${t.color}"></span><span><b>${esc(t.name)}</b> <span class="muted">${esc(n.part)}</span></span><span class="num up">+${n.sz.toFixed(1)}</span></li>`}).join('')}</ul>`:'<p class="muted" style="margin:0;font-size:13px">라이벌 팀이 업그레이드를 가져오면 여기에 표시됩니다.</p>'}</div></section>
+  <section class="card"><header>패독 개발 소식<span class="sp"></span><small class="muted">${S.year}</small></header><div class="body">${(S.rnews||[]).filter(n=>n.y===S.year).length?`<ul class="rnl">${S.rnews.filter(n=>n.y===S.year).slice(0,6).map(n=>{const t=teamById(n.t);return `<li><span class="num muted">R${n.r}</span><span class="stripe" style="background:${t.color}"></span><span><b>${esc(t.name)}</b> <span class="muted">${esc(n.part)}</span></span>${n.ny?'<span class="muted" style="font-size:12px">내년 차</span>':n.fail?'<span class="num" style="color:var(--bad)">실패</span>':`<span class="num up">+${n.sz.toFixed(1)}</span>`}</li>`}).join('')}</ul>`:'<p class="muted" style="margin:0;font-size:13px">라이벌 팀이 업그레이드를 가져오면 여기에 표시됩니다.</p>'}</div></section>
   <section class="card"><header>최근 활동<span class="sp"></span><button class="btn sm" data-act="tab" data-v="commits">타임라인</button></header><ul class="acts">${acts}</ul></section>
   <section class="card"><header>시즌 기록 <span class="sp"></span>${S.seasons.length}</header><div class="body">${S.seasons.length?S.seasons.slice().reverse().map(s=>`<div style="font-size:13px"><b>${s.year} 시즌</b> <span class="muted">· 컨스트럭터 P${s.pos} · ${s.pts}점</span></div>`).join(''):'<p class="muted" style="margin:0;font-size:13px">시즌을 마치면 시즌 기록이 쌓입니다.</p>'}</div></section>
  </aside></div></div>`;
@@ -1753,6 +1785,7 @@ function makeWeather(tr){
 function startWeekend(){
  const tr=TR(S.cal[S.cur]);
  S.wk={round:S.cur+1,track:tr.id,phase:'fp',fp:{prog:'setup',done:false,ses:0,hist:[],progs:[]},sprint:S.cal.length>=12&&SPRINT.includes(tr.id),qs:{},tow:'none',quali:null,grid:null,startTyre:{},strat:{},race:null,weather:makeWeather(tr),form:Object.fromEntries(S.teams.map(t=>[t.id,+(gauss()*.8).toFixed(2)])),degF:+clamp(1+gauss()*.09,.82,1.22).toFixed(3)};
+ Object.values(S.drivers).forEach(d=>{if(d.team!=='ret')d.mf=+clamp((d.mf||0)*.65+gauss()*.4,-1.2,1.2).toFixed(2)});
  userDrivers().forEach(d=>{qsOf(d.id);S.wk.startTyre[d.id]='M'});ensureSet();initMgmt();puWeekend();
  save();go('race');
 }
@@ -2507,7 +2540,7 @@ function initRace(sp){
  aiStartNote(cars);
  cars.filter(c=>c.pls).forEach(c=>log('rc',`${nm(c)} 피트레인 출발`,c.user));
  if(S.pending&&S.pending.length){S.pending.forEach(p=>log('crew',`신규 파츠 장착: ${p.t} v${p.lv}${p.dp>0?` · 랩당 약 −${(p.dp*.06).toFixed(3)}초 예상`:''}`,1,CREW_N.aero));S.pending=[]}
- rnewsFor(S.year,S.cur+1).forEach(n=>log('rc',n.fail?`${teamById(n.t).name} 신규 ${n.part} 상관성 문제 · 페이스 하락 추정`:`${teamById(n.t).name} 업그레이드 투입: ${n.part}${n.k?' · '+PKN[n.k]+' 강화':''} (성능 +${n.sz.toFixed(1)} 추정)`));
+ rnewsFor(S.year,S.cur+1).filter(n=>!n.ny).forEach(n=>log('rc',n.fail?`${teamById(n.t).name} 신규 ${n.part} 상관성 문제 · 페이스 하락 추정`:`${teamById(n.t).name} 업그레이드 투입: ${n.part}${n.k?' · '+PKN[n.k]+' 강화':''} (성능 +${n.sz.toFixed(1)} 추정)`));
  S.lastMerge=null;
  save();
 }
@@ -3779,7 +3812,7 @@ function newSeason(){
  if(seasonEndMgmt(pos)){save();go('overview');return}
  const carry=seasonCarry(S.year);
  S.year++;S.cur=0;S.results=[];S.wk=null;S.pending=[];S.lastMerge=null;
- S.teams.forEach((t,_,a)=>{if(!t.user)t.perf=clamp(t.perf-1.4-(t.perf-86)*.18-(st.tm[0].id===t.id?1:0)+gauss()*.8,72,95)});
+ S.teams.forEach((t,_,a)=>{if(!t.user){t.perf=clamp(t.perf-1.4-(t.perf-86)*.18-(st.tm[0].id===t.id?1:0)+gauss()*.8+Math.min(2.5,t.nyb||0),72,95);t.nyb=0;t.pj=null}});
  const moves=applySummer();const dmk=driverMarket();
  addCommit({kind:'init',msg:`${S.year} 시즌 개막`,body:`${S.year-1} 시즌 종료 · 컨스트럭터 P${pos}`+(moves.length?'\n'+moves.join('\n'):'')});
  if(dmk.length)addCommit({kind:'init',msg:`${S.year} 드라이버 시장 · 은퇴와 승격`,body:dmk.join('\n')});
