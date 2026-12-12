@@ -985,6 +985,24 @@ tr.me td{background:color-mix(in srgb,var(--team) 18%,transparent)!important}
 .igb{padding:10px 12px;display:grid;gap:4px;font-size:13px;line-height:1.45}
 @media (max-width:1180px){.xg{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.xr2{grid-column:1/-1;grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.xg{grid-template-columns:minmax(0,1fr)}.xl{order:2}.xr2{grid-template-columns:minmax(0,1fr)}.xrl{display:flex;overflow-x:auto}.xr{white-space:nowrap}}
+.igl{display:grid;gap:16px}
+.igp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);border-radius:4px;overflow:hidden;min-height:360px}
+.igm2{background:#000;display:flex;flex-direction:column}
+.igm2 .xim.sq{aspect-ratio:auto;flex:1;width:100%;min-height:320px}
+.igs2{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--line);max-height:460px}
+.igs2 .igh2{border-bottom:1px solid var(--line)}
+.igcl{flex:1;overflow-y:auto;padding:10px 12px;display:grid;gap:12px;align-content:start}
+.igc2{display:grid;grid-template-columns:30px minmax(0,1fr) 14px;gap:10px;font-size:13px;line-height:1.45}
+.igc2.cap{grid-template-columns:30px minmax(0,1fr);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.igc2.re{grid-template-columns:24px minmax(0,1fr) 14px}
+.igc2.re .xav{width:24px!important;height:24px!important;font-size:10px!important}
+.igct{min-width:0;overflow-wrap:anywhere}
+.igcm{display:flex;gap:12px;font-size:11px;color:var(--dim);margin-top:2px}
+.igre{display:grid;gap:8px;margin-top:8px}
+.igh{color:var(--dim);font-size:12px;padding-top:3px}
+.igf2{border-top:1px solid var(--line);padding:10px 12px;display:grid;gap:2px;font-size:13px}
+.iga{font-size:18px;letter-spacing:6px}
+@media (max-width:760px){.igp2{grid-template-columns:minmax(0,1fr)}.igm2 .xim.sq{min-height:0;flex:none;aspect-ratio:1/1}.igs2{border-left:0;max-height:none}}
 /* map size inside HUD */
 .rhud #tmap{max-height:clamp(190px,calc(100vh - 700px),380px)}
 .tw .d{white-space:nowrap;overflow:hidden}
@@ -3403,110 +3421,154 @@ function snsRecapHTML(){const R=S.wk&&S.wk.race;if(!R||!R.sns||!R.sns.length)ret
 
 
 /* ============ AI 커뮤니티 (X · 인스타그램 모티브) ============
-   성격이 고정된 가상 유저들이 GP마다 글을 쓰고, 서로 답글로 싸우고, 다음 GP를 예언하고,
-   예언이 맞으면 팔로워가 늘어난다. 전부 규칙 기반(게임 상황 → 템플릿 조합)으로 생성. */
+   성격이 고정된 가상 유저들이 GP마다 반응한다. 말투는 국내 F1 커뮤니티(갤러리)식 반말·드립 패턴을 참고해 새로 쓴 템플릿.
+   X: 타임라인 + 답글 스레드 / Instagram: 게시물 아래 댓글·대댓글로 반응. 전부 규칙 기반 생성. */
 const AIP=[
  {id:'jr',n:'F1 데일리 코리아',h:'@f1daily_kr',ty:'jr',v:1,fol:182000},
  {id:'in',n:'패독 속삭임',h:'@paddock_whisper',ty:'in',v:1,fol:96000},
  {id:'an',n:'랩타임 해부학',h:'@laptime_anatomy',ty:'an',fol:54000},
  {id:'mcl',n:'오렌지빛 주말',h:'@papaya_weekend',ty:'fan',tm:'mcl',fol:41000},
  {id:'fer',n:'마라넬로 새벽',h:'@maranello_dawn',ty:'fan',tm:'fer',fol:47000},
- {id:'rbr',n:'맥스 아니면 없다',h:'@max_or_nothing',ty:'fan',tm:'rbr',fol:38000},
+ {id:'rbr',n:'막스 아니면 없다',h:'@max_or_nothing',ty:'fan',tm:'rbr',fol:38000},
  {id:'mer',n:'실버 스레드',h:'@silver_thread',ty:'fan',tm:'mer',fol:29000},
  {id:'ast',n:'알론소는 늙지 않는다',h:'@alo_never_old',ty:'fan',tm:'ast',fol:17000},
  {id:'u1',n:'{T} 1호 팬',h:'@{S}_day1',ty:'fan',tm:'usr',fol:2400},
  {id:'u2',n:'{T} 냉정파',h:'@cold_{S}',ty:'crit',tm:'usr',fol:1800},
  {id:'tr',n:'어그로 장인',h:'@bait_master_kr',ty:'tr',fol:22000},
  {id:'mm',n:'짤 공장',h:'@meme_factory_f1',ty:'mm',fol:64000},
- {id:'nb',n:'입문 3개월차',h:'@f1_newbie_kr',ty:'nb',fol:640}];
+ {id:'nb',n:'입문 3개월차',h:'@f1_newbie_kr',ty:'nb',fol:640},
+ {id:'off',n:'{T}',h:'@{S}_official',ty:'off',v:1,tm:'usr',fol:8800}];
+/* 드라이버 호칭 (커뮤니티에서 흔히 부르는 짧은 이름) */
+const KN={NOR:'노리스',PIA:'피아',RUS:'러셀',ANT:'키미',VER:'막스',HAD:'하자르',LEC:'샤를',HAM:'해밀턴',ALB:'알본',SAI:'사인츠',ALO:'알론소',STR:'스트롤',LAW:'로슨',LIN:'린드블라드',OCO:'오콘',BEA:'베어먼',HUL:'휼켄',BOR:'보톨레토',GAS:'가슬리',COL:'콜라핀토',PER:'체코',BOT:'보타스'};
+const knOf=id=>{const d=S.drivers[id];return KN[d.code]||d.name.split(' ').slice(-1)[0]};
+const TWIST={mcl:'mc라렌',fer:'페라리',rbr:'레불',mer:'벤츠',ast:'애마',wil:'윌리엄스',rb:'알불',has:'하스',aud:'아우디',alp:'알핀',cad:'캐딜락'};
 function aiS(){S.ai=S.ai||{feed:[],preds:[],st:{}};const A=S.ai;AIP.forEach(p=>{if(!A.st[p.id])A.st[p.id]={fol:p.fol,hit:0,try:0,d:0}});return A}
-function aiPer(id){const p=AIP.find(x=>x.id===id);const ut=userTeam();const sl=(ut.slug||'team').replace(/-/g,'_');return {...p,n:p.n.replace('{T}',ut.name),h:p.h.replace('{S}',sl)}}
+function aiPer(id){const p=AIP.find(x=>x.id===id);if(!p)return {id,n:id,h:'@'+id,ty:'x',fol:100};const ut=userTeam();const sl=(ut.slug||'team').replace(/-/g,'_');return {...p,n:p.n.replace('{T}',ut.name),h:p.h.replace('{S}',sl)}}
 const AIT={
- jrWin:['[속보] {w}, {gp} 그랑프리 우승. {wt} 시즌 {wn}승째','🏁 {gp} GP 결과: 1위 {w} ({wt}) · 2위 {p2} · 3위 {p3}','{gp} 그랑프리 체커기. {w}가 {wt}에 우승 트로피를 안겼다'],
- jrUsr:['신생 {T}, {gp}에서 P{ub}. {pts}점 추가하며 컨스트럭터 P{tp}','{T} {gp} 결과 P{ub} · 감독의 전략 선택이 주효했다는 평가','{T}, {gp}에서 포인트 없이 마감. 컨스트럭터 P{tp} 유지'],
- fanWin:['오늘은 우리 거다 {e} {wc} 미쳤다','{wc} 우승!!!! 이게 {wt}지 {e}{e}','다들 봤냐 {wc} {gp} 접수 {e}','솔직히 오늘 레이스 원맨쇼였음 {wc} {e}'],
- fanPod:['P{bp} 포디움 나쁘지 않다 {e}','{bc} 시상대 올라갔으니 오늘은 만족','우승은 아니어도 포디움이면 OK {e}'],
- fanBad:['{bc} P{bp}… 오늘 {tm} 뭐 한 거냐','{tm} 전략팀 오늘 무슨 생각이었는지 아는 사람','하 {tm} 이 차로 P{bp}는 말이 안 된다','오늘 경기 안 본 걸로 하겠습니다'],
- fanDnf:['리타이어… 오늘은 진짜 잠 안 온다','{bc} 차 세울 때 심장 떨어졌다 ㅠ','{tm} 신뢰성 이대로면 시즌 끝난다'],
- u1Win:['우리가 우승했다고????? 창단 첫 시즌에???? 🔥🔥🔥','{T} 우승!!! 처음부터 믿었다 진짜로','오늘 울었다 {T} P1 ㅠㅠㅠㅠ'],
- u1Pod:['{T} 포디움!!! 신생팀이 시상대에 섰다 🍾','P{ub}!!! {uc} 진짜 미쳤다 사랑한다','이 팀 서사 미쳤다 포디움이라니'],
- u1Pts:['+{pts}점! 한 걸음씩 가자 {T} 💪','P{ub} 포인트 획득 이 정도면 대만족','{uc} P{ub}, 오늘도 차보다 잘 달렸다'],
- u1None:['포인트는 못 땄지만 다음 라운드엔 된다','P{ub}… 아쉽지만 업그레이드 기다려본다','괜찮아 {T} 아직 첫 시즌이야'],
- u1Dnf:['리타이어라니 ㅠㅠ 그래도 끝까지 응원한다','{T} 오늘은 운이 없었다 다음 GP 가자','차가 버텨주질 않네… 크루들 고생했어요'],
- u2Bad:['감독 피트 콜 진짜 이해 안 됨. {uc} 그리드 P{ug}에서 P{ub}?','오늘 전략은 냉정하게 실패. 언더컷 당하고 끝','{T} 운영진은 데이터 보고 판단하는 건지 모르겠다','팬심 빼고 말하면 오늘 {T} 전략 낙제점'],
- u2Ok:['인정할 건 인정한다. 오늘 {T} 피트 타이밍 좋았다','P{ub}면 이 차로 낼 수 있는 최대치. 감독 인정','오늘은 비판할 게 없네. 다음에도 이렇게만'],
- anFl:['{gp} 패스티스트 랩 {fc} {flt}. 컴파운드 대비 페이스가 압도적이었음','{wc} 우승 전략: {ws}. 스틴트 길이 관리가 핵심','오늘의 무버: {mc} P{mg} → P{mp} ({md}계단). 타이어 오프셋이 효과 봤다'],
- anUsr:['{T} 오늘 랩타임 보면 레이스 페이스는 그리드 중위권. 예선이 관건','{uc} 섹터 데이터 보면 S2에서 계속 손해. 고속 코너 다운포스 부족','{T} 피트 스톱 평균 {pa}초. 크루 실력은 이미 상위권'],
- inR:['[단독] {rt}, 다음 라운드 신형 {rp} 투입 예정. 풍동 데이터 좋다고','듣기로는 {rt} 내부에서 차 방향성 두고 의견이 갈린다고','[루머] {rt} 시즌 중 테크니컬 디렉터 교체 검토설','{T} 쪽에서 다음 업그레이드 준비 중이라는 얘기가 들린다. 꽤 크다고'],
- trMcl:['{wt} 독주 지겹다 FIA 뭐 하냐 ㅋㅋ','{wt} 팬들 오늘도 세상 다 가진 척 ㅋㅋ 다음 주에 보자','이 정도면 F1이 아니라 {wt}컵 아님?'],
- trUsr:['{T} 오늘 결과 그냥 운빨임 SC 덕분','신생팀 거품 곧 꺼진다 장담함','{T} 팬들 벌써 챔피언 된 줄 앎 ㅋㅋ'],
- trAny:['오늘 레이스 노잼. 중간에 잠듦','{p2} 팬들 오늘 핑계 뭐냐 ㅋㅋ','솔직히 {wc}보다 {p2}가 더 잘 탔음 (반박 시 니 말이 맞음)'],
- mmSc:['세이프티카 나오는 순간 피트월 표정.jpg','SC 타이밍 잡은 팀 vs 못 잡은 팀 (짤)'],
+ jrWin:['[속보] {w}, {gp} 그랑프리 우승. {wt} 시즌 {wn}승째','🏁 {gp} GP 결과 1위 {w} · 2위 {p2n} · 3위 {p3n}','{gp} 체커기. {wk}가 {wt}에 트로피 안겼다'],
+ jrUsr:['신생 {T}, {gp}에서 P{ub}. {pts}점 추가하며 컨스트럭터 P{tp}','{T} {gp} P{ub} 피니시 · 전략 선택이 통했다는 평가','{T}, {gp}에서 무득점. 컨스트럭터 P{tp}'],
+ fanWin:['오늘은 우리 거임 {e} {wk} 폼 미쳤다','{wk} 우승 ㄹㅇ 실화냐 {e}{e}','다들 봤냐 {wk} {gp} 접수 ㅋㅋㅋ {e}','솔직히 오늘 원맨쇼였음 이견 받음 {e}'],
+ fanPod:['P{bp} 포디움이면 ㅇㅈ {e}','{bk} 시상대 올라갔으니 오늘은 국밥 먹는다','우승은 아니어도 포디움이면 됐음 {e}'],
+ fanBad:['{bk} P{bp}… {tw} 오늘 뭐 한 거냐','{tw} 전략팀 오늘 무슨 생각이었는지 아는 사람','이 차로 P{bp}은 좀 아니지 않냐','오늘 경기 안 본 걸로 함 ㅅㄱ'],
+ fanDnf:['리타이어… 오늘 잠 다 잤다','{bk} 차 세울 때 심장 떨어짐 ㅠ','{tw} 신뢰성 이대로면 시즌 끝임'],
+ u1Win:['우리가 우승했다고????? 창단 첫 시즌에???? 🔥🔥🔥','{T} 우승 ㄹㅇ 처음부터 믿었다','울었다 진짜 {T} P1 ㅠㅠㅠㅠ'],
+ u1Pod:['{T} 포디움!!! 신생팀이 시상대 올라감 🍾','P{ub}!!! {uk} 폼 미쳤다','이 팀 서사 영화로 나와야 됨 포디움 ㄷㄷ'],
+ u1Pts:['+{pts}점 한 걸음씩 가자 {T} 💪','P{ub} 포인트면 대만족임','{uk} P{ub} 오늘도 차보다 잘 탔음 ㅇㅈ?'],
+ u1None:['포인트 못 땄지만 다음엔 됨','P{ub}… 업그레이드나 빨리 와라','괜찮다 {T} 아직 첫 시즌임'],
+ u1Dnf:['리타이어 ㅠㅠ 그래도 응원함','오늘은 운이 없었다 다음 GP 가자','차가 안 버텨주네… 크루들 고생함'],
+ u2Bad:['감독 피트 콜 이해 불가. {uk} 그리드 P{ug}에서 P{ub}?','오늘 전략은 냉정하게 실패임. 언더컷 처맞고 끝','운영진 데이터 보고 판단하는 거 맞냐','팬심 빼고 말하면 오늘 전략 낙제점'],
+ u2Ok:['인정할 건 인정함. 오늘 피트 타이밍 좋았다','P{ub}면 이 차로 낼 수 있는 최대치. 감독 ㅇㅈ','오늘은 깔 게 없네 다음에도 이렇게만'],
+ anFl:['{gp} 패스티스트 랩 {fk} {flt}. 컴파운드 대비 페이스 압도적','{wk} 우승 전략 {ws}. 스틴트 길이 관리가 핵심이었음','오늘의 무버 {mk} P{mg}→P{mp} ({md}계단). 타이어 오프셋 제대로 먹힘'],
+ anUsr:['{T} 레이스 페이스는 중위권 수준. 결국 예선이 관건','{uk} 섹터 보면 S2에서 계속 털림. 고속 다운포스 부족','{T} 피트 평균 {pa}초. 크루는 이미 상위권'],
+ inR:['[단독] {rt}, 다음 라운드 신형 {rp} 투입 예정. 풍동 데이터 좋다고','듣기로는 {rt} 내부에서 차 방향성 두고 의견 갈린다고 함','[루머] {rt} 시즌 중 TD 교체 검토설','{T} 쪽 다음 업그레이드 꽤 크다는 얘기 들림'],
+ trDom:['{tw} 독주 지겹다 FIA 뭐 하냐 ㅋㅋ','{tw}빠들 오늘도 세상 다 가진 척 ㅋㅋ','이쯤 되면 F1 아니고 {tw}컵 아님?'],
+ trUsr:['{T} 오늘 결과 그냥 운빨임 ㅋㅋ','신생팀 거품 곧 꺼짐 장담함','{T} 팬들 벌써 챔피언 된 줄 앎 ㅋㅋㅋ'],
+ trAny:['오늘 레이스 노잼 중간에 잠듦','{p2k} 빠들 오늘 핑계 뭐냐 ㅋㅋ','솔직히 {wk}보다 {p2k}가 더 잘 탔음 (반박 시 니 말이 맞음)','티포시들 오늘도 밤새고 운다 ㅋㅋㅋ'],
+ mmSc:['세이프티카 뜨는 순간 피트월 표정.jpg','SC 타이밍 잡은 팀 vs 못 잡은 팀'],
  mmRain:['비 오기 시작하자 전략팀 단톡방 상황','인터 낄까 말까 3초 고민하다 2랩 날린 사람'],
- mmPit:['{s}초 피트스톱 걸린 크루 심정','휠건 안 빠질 때 크루 표정 (실제 상황)'],
- mmDnf:['{oc} 차 세울 때 팬들 표정','오늘 리타이어한 사람들 단체 사진'],
- mmAny:['{wc} 우승 인터뷰 vs 2위 인터뷰 온도차','레이스 끝나고 F1 팬들 월요일 출근 상태','{gp} GP 요약: 출발 → 피트 → {wc} 우승 → 끝'],
- nbQ:['{wc}가 피트 늦게 들어갔는데 왜 앞에 나와요? 오버컷이 뭔가요?','세이프티카 나오면 왜 다들 피트에 들어가요?','언더컷이 정확히 뭐예요? 오늘 중계에서 계속 나오던데','두 가지 타이어 꼭 써야 하는 규정 있나요?'],
- anA:['언더컷은 먼저 피트 들어가서 새 타이어로 빨리 달려 앞차를 추월하는 거. 오버컷은 그 반대로 늦게 들어가는 거고','SC 땐 다른 차들도 다 느려지니까 피트 손실이 절반 가까이 줄어듦. 그래서 공짜 피트라고 부름','드라이 레이스에선 두 컴파운드 이상 써야 함. 안 지키면 실격'],
- predWin:['다음 {ngp} GP 우승은 {pc}. 이건 확신함 📌','예언 박제: {ngp}는 {pc}가 가져간다','{ngp} 서킷 특성 보면 {pc} 각이다. 저장해둬라'],
- predHit:['📌 예언 적중. {pc} 우승 맞췄다 ✌️','지난주 박제한 거 봤지? {pc} 우승 적중','내 예언 적중률 무섭다 ㅋㅋ {pc}'],
- predMiss:['ㅋㅋ 예언 또 틀렸네 @{who}','{who} 예언 박제한 거 어디 갔냐 ㅋㅋ','다음부터 예언하지 마세요 @{who}'],
- rbSnark:['{wc} 운 좋았던 거지 페이스는 {mc2}가 더 빨랐음','다음 라운드에 두고 보자 ㅋㅋ','우승 한 번 갖고 왜 이렇게 시끄러움'],
- defU:['응 그래 운빨이라 치자 ㅋㅋ 점수는 우리가 가져감','신생팀 거품이면 너네 팀은 뭐임','다음 GP 끝나고도 그 말 하나 보자'],
- gloatBack:['울면서 쓰는 게 보인다 ㅋㅋ','점수판이나 보고 와라','억까 잘 봤습니다 ㅋㅋ']};
+ mmPit:['{s}초 피트 걸린 크루 심정.jpg','휠건 안 빠질 때 크루 표정 (실제 상황)'],
+ mmDnf:['{ok} 차 세울 때 팬들 표정','오늘 리타이어한 사람들 단체 사진'],
+ mmAny:['{wk} 우승 인터뷰 vs 2위 인터뷰 온도차','레이스 끝나고 F1 팬들 월요일 출근 상태','{gp} GP 3줄 요약: 출발 → 피트 → {wk} 우승'],
+ nbQ:['{wk}가 피트 늦게 들어갔는데 왜 앞에 나와요? 오버컷이 뭔가요?','세이프티카 나오면 왜 다들 피트 들어가요?','언더컷이 정확히 뭐예요? 중계에서 계속 나오던데','두 가지 타이어 꼭 써야 하는 규정 있나요?'],
+ anA:['언더컷 = 먼저 들어가서 새 타이어로 빨리 달려 앞차 제치는 거. 오버컷은 반대로 늦게 들어가는 거','SC 땐 다들 느려지니까 피트 손실이 반 가까이 줄어듦. 그래서 공짜 피트라고 부름','드라이 레이스는 컴파운드 두 개 이상 의무임. 안 지키면 실격'],
+ predWin:['다음 {ngp} 우승은 {pk}. 박제해라 📌','예언 박제: {ngp}는 {pk}가 먹는다','{ngp} 서킷 특성 보면 {pk} 각임. 저장해둬'],
+ predHit:['📌 예언 적중. {pk} 우승 맞췄다 ✌️','지난주 박제 봤지? {pk} 우승 적중 ㅋㅋ','적중률 무섭다 나 ㄹㅇ'],
+ predMiss:['ㅋㅋㅋ 예언 또 틀림 @{who}','{who} 박제 어디 갔냐 ㅋㅋ','다음부터 예언 금지 @{who}'],
+ rbSnark:['{wk} 운빨임 페이스는 {p2k}가 더 빨랐음','다음 라운드에 두고 보자 ㅋㅋ','우승 한 번 갖고 왜 이리 시끄러움'],
+ defU:['응 운빨이라 치자 ㅋㅋ 점수는 우리가 가져감','신생팀 거품이면 너네 팀은 뭐임','다음 GP 끝나고도 그 말 하나 보자'],
+ gloatBack:['울면서 쓰는 거 다 보임 ㅋㅋ','점수판이나 보고 와라','억까 잘 봤습니다 ㅋㅋ']};
+/* 인스타 댓글 풀 */
+const AICM={
+ win:['{wk} 폼 미쳤다 ㄹㅇ','이게 {wt}지 ㅋㅋㅋ','{wk} 우승 축하 🏆🏆','오늘 원맨쇼였음 ㅇㅈ','{wk} 인터뷰 표정 봐 ㅋㅋ 행복해 보임'],
+ salt:['{p2k} 피트 한 랩만 빨랐어도…','{tw2} 전략팀 반성해라','2위도 잘했다 근데 아쉽긴 함','다음엔 우리가 먹는다'],
+ tr:['노잼 레이스 ㅅㄱ','{tw} 독주 지겹다 ㅋㅋ','티포시들 또 운다 ㅋㅋㅋ','댓글 갈드컵 열렸네 ㅋㅋ 팝콘 가져옴'],
+ tif:['포르자 페라리… 내년엔 진짜다 (매년 하는 말)','샤를 미안해 차가 문제야 ㅠ','티포시는 오늘도 운다'],
+ usrGood:['{T} 미쳤다 신생팀 맞냐','{uk} 이름 외워둔다','{T} 굿즈 어디서 팜','신생팀 서사 ㄹㅇ 영화임 ㅋㅋ','{T} 감독 누구냐 일 잘하네'],
+ usrBad:['{T} 오늘은 좀… 다음에 잘하자','차가 문제임 드라이버 탓 ㄴㄴ','피트 콜 왜 그랬음?','그래도 응원함 💪'],
+ crit:['감독 전략 이해 불가 ㅋㅋ','오늘 피트 타이밍 개그였음','이 팀 운영진 데이터 보긴 함?'],
+ def:['결과론 그만 ㅋㅋ','한 경기로 판단 ㄴㄴ','너는 감독 해봤냐'],
+ mm:['ㅋㅋㅋㅋㅋㅋ 이거 나임','@{fr} 이거 너잖아 ㅋㅋ','짤 퀄 미쳤다 ㅋㅋㅋ','저장했다 ㅋㅋㅋ','이 계정 레이스마다 일 잘함 ㅋㅋ'],
+ nbq:['이거 왜 페널티예요?','언더컷이 뭐예요?','처음 보는데 너무 재밌네요 🥹'],
+ nba:['트랙 리밋 반복이면 랩 삭제되고 그 다음은 페널티임','먼저 피트 들어가서 새 타이어로 빨리 달려 앞차 제치는 거','입문 축하 ㅋㅋ 이제 못 빠져나감'],
+ gen:['오늘 레이스 ㄹㅇ 꿀잼','중계 화질 왜 이리 좋음','{gp} 서킷 언제 봐도 예쁘다','직관 간 사람 부럽다','다음 GP 언제임?','오늘 SC 타이밍 미쳤음']};
+const FANH=[['f1_gall_2741','엪붕이'],['undercut_life','언더컷인생'],['sector_two_kr','섹터투'],['boxbox_daily','박스박스'],['lap58_kr','랩58'],['pitwall_ghost','피트월지박령'],['tifosi_cry','우는티포시'],['dirtyair_kr','더티에어'],['grid_walker7','그리드워커'],['parcferme_kr','파크퍼메']];
 function aiF(t,v){return t.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m)}
 const EMO={mcl:'🧡',fer:'❤️',rbr:'💙',mer:'🩵',ast:'💚',usr:'🔥'};
-function aiAfterRace(RR,R){const A=aiS();const tr=TR(RR.track),ut=userTeam(),cls=RR.cls;const D=id=>S.drivers[id],T=id=>teamById(D(id).team);const sur=id=>D(id).name.split(' ').slice(-1)[0];
+function aiAfterRace(RR,R){const A=aiS();const tr=TR(RR.track),ut=userTeam(),cls=RR.cls;const D=id=>S.drivers[id],T=id=>teamById(D(id).team);
  const st=standings();const tp=st.tm.findIndex(x=>x.id==='usr')+1;
  const fin=cls.filter(e=>e.st==='run');const w=cls[0],wt=T(w.id);const wn=S.results.filter(r=>r.cls[0]&&S.drivers[r.cls[0].id].team===wt.id&&S.results.indexOf(r)<=S.results.indexOf(RR)).length;
  const mine=cls.filter(e=>D(e.id).team==='usr');const ub=mine.filter(e=>e.st==='run').sort((a,b)=>a.pos-b.pos)[0];const pts=mine.reduce((s,e)=>s+e.pts,0);
  const mover=fin.slice().sort((a,b)=>(b.grid-b.pos)-(a.grid-a.pos))[0];const flE=cls.filter(e=>e.best&&isFinite(e.best)).sort((a,b)=>a.best-b.best)[0];
  const ustops=R.cars.filter(c=>c.user&&c.lastStop).map(c=>c.lastStop.t);const pa=ustops.length?(ustops.reduce((a,b)=>a+b,0)/ustops.length).toFixed(1):'2.6';
  const outs=cls.filter(e=>e.st==='out');const scN=(R.snsSt&&R.snsSt.sc)||0,rain=R.snsSt&&R.snsSt.rain;
- const nxt=S.cur+1<S.cal.length?TR(S.cal[S.cur+1]):null;
- const v={gp:tr.n,w:D(w.id).name,wc:D(w.id).code,wt:wt.name,wn,p2:fin[1]?D(fin[1].id).code:'',p3:fin[2]?D(fin[2].id).code:'',T:ut.name,ub:ub?ub.pos:'—',uc:ub?D(ub.id).code:(mine[0]?D(mine[0].id).code:''),ug:ub?ub.grid:'',pts,tp,
-  fc:flE?D(flE.id).code:'',flt:flE?fmtLap(flE.best):'',ws:String(w.strat||'').replace(/\(.*?\)/g,''),mc:mover?D(mover.id).code:'',mg:mover?mover.grid:'',mp:mover?mover.pos:'',md:mover?mover.grid-mover.pos:0,pa,
-  ngp:nxt?nxt.n:'',oc:outs[0]?D(outs[0].id).code:'',mc2:fin[1]?D(fin[1].id).code:''};
+ const nxt=S.cur+1<S.cal.length?TR(S.cal[S.cur+1]):null;const p2t=fin[1]?T(fin[1].id):null;
+ const v={gp:tr.n,w:D(w.id).name,wk:knOf(w.id),wt:wt.name,tw:TWIST[wt.id]||wt.name,tw2:p2t?(TWIST[p2t.id]||p2t.name):'',wn,p2n:fin[1]?D(fin[1].id).name:'',p3n:fin[2]?D(fin[2].id).name:'',p2k:fin[1]?knOf(fin[1].id):'',T:ut.name,ub:ub?ub.pos:'—',uk:ub?knOf(ub.id):(mine[0]?knOf(mine[0].id):''),ug:ub?ub.grid:'',pts,tp,
+  fk:flE?knOf(flE.id):'',flt:flE?fmtLap(flE.best):'',ws:String(w.strat||'').replace(/\(.*?\)/g,''),mk:mover?knOf(mover.id):'',mg:mover?mover.grid:'',mp:mover?mover.pos:'',md:mover?mover.grid-mover.pos:0,pa,
+  ngp:nxt?nxt.n:'',ok:outs[0]?knOf(outs[0].id):'',fr:pick(FANH)[0]};
  const y=S.year,rd=RR.round;const out=[];let seq=0;
- const post=(pid,t,o)=>{o=o||{};const P=aiPer(pid),ps=A.st[pid];const rel=o.rel||1;const l=Math.round((ps.fol*.02+80)*rel*(.5+rnd())*(.7+(S.fans||50)/120));
-  const p={id:y+'-'+rd+'-'+(seq++),y,r:rd,pid,t,l,rt:Math.round(l*(.08+rnd()*.12)),rp:0,min:o.min!=null?o.min:Math.round(2+rnd()*90),to:o.to||null,img:o.img||null,tag:o.tag||null,ig:!!o.ig};
-  out.push(p);ps.fol=Math.round(ps.fol+l*.03);if(o.to){const par=out.find(x=>x.id===o.to);if(par){par.rp++;p.min=Math.max(p.min,par.min+1+Math.round(rnd()*20))}}return p};
+ const post=(pid,t,o)=>{o=o||{};const ps=A.st[pid]||{fol:500};const rel=o.rel||1;const l=Math.round((ps.fol*.02+80)*rel*(.5+rnd())*(.7+(S.fans||50)/120));
+  const p={id:y+'-'+rd+'-'+(seq++),y,r:rd,pid,t,l,rt:Math.round(l*(.08+rnd()*.12)),rp:0,min:o.min!=null?o.min:Math.round(2+rnd()*90),to:o.to||null,img:o.img||null,tag:o.tag||null,ig:!!o.ig,cm:o.cm||null};
+  out.push(p);if(A.st[pid])A.st[pid].fol=Math.round(ps.fol+l*.03);if(o.to){const par=out.find(x=>x.id===o.to);if(par){par.rp++;p.min=Math.max(p.min,par.min+1+Math.round(rnd()*20))}}return p};
  const reply=(par,pid,arr,o)=>post(pid,aiF(pick(arr),v),Object.assign({to:par.id,rel:.45},o||{}));
- // 1) 언론: 결과 헤드라인 + 인스타 카드
- post('jr',aiF(pick(AIT.jrWin),v),{min:1,rel:2.2,img:{big:'P1 '+v.wc,sub:tr.n.toUpperCase()+' GP',c:wt.color},ig:true,tag:'news'});
+ /* ---------- X 타임라인 ---------- */
+ post('jr',aiF(pick(AIT.jrWin),v),{min:1,rel:2.2,img:{big:'P1 '+D(w.id).code,sub:tr.n.toUpperCase()+' GP',c:wt.color},tag:'news'});
  post('jr',aiF(ub&&ub.pos<=10?pick(AIT.jrUsr.slice(0,2)):AIT.jrUsr[2],v),{min:6,rel:1.1,tag:'news'});
- // 2) 팀 팬들
  ['mcl','fer','rbr','mer','ast'].forEach(pid=>{const tm=AIP.find(x=>x.id===pid).tm;const t=teamById(tm);if(!t)return;const es=cls.filter(e=>D(e.id).team===tm);const be=es.filter(e=>e.st==='run').sort((a,b)=>a.pos-b.pos)[0];
-  const vv={...v,e:EMO[tm],tm:t.name,bc:be?D(be.id).code:'',bp:be?be.pos:''};let p=null;
-  if(wt.id===tm){p=post(pid,aiF(pick(AIT.fanWin),vv),{rel:1.6,tag:'fan',img:{big:'🏆 '+v.wc,sub:'RACE WINNER',c:t.color},ig:true});A.st[pid].d=1}
+  const vv={...v,e:EMO[tm],tw:TWIST[tm]||t.name,bk:be?knOf(be.id):'',bp:be?be.pos:''};let p=null;
+  if(wt.id===tm)p=post(pid,aiF(pick(AIT.fanWin),vv),{rel:1.6,tag:'fan'});
   else if(be&&be.pos<=3&&rnd()<.75)p=post(pid,aiF(pick(AIT.fanPod),vv),{rel:1.1,tag:'fan'});
   else if(es.some(e=>e.st==='out')&&rnd()<.8)p=post(pid,aiF(pick(AIT.fanDnf),vv),{rel:1,tag:'fan'});
   else if(be&&be.pos>=(t.perf>=88?5:9)&&rnd()<.7)p=post(pid,aiF(pick(AIT.fanBad),vv),{rel:.9,tag:'fan'});
-  if(p&&wt.id===tm){const riv=['mcl','fer','rbr','mer'].filter(x=>x!==pid&&teamById(x));const rv=pick(riv);const r1=reply(p,rv,AIT.rbSnark,{});if(rnd()<.7)reply(r1,pid,AIT.gloatBack,{});if(rnd()<.5)reply(p,'tr',AIT.trMcl,{})}});
- // 3) 우리 팀 팬 · 냉정파
+  if(p&&wt.id===tm){const riv=['mcl','fer','rbr','mer'].filter(x=>x!==pid&&teamById(x));const r1=reply(p,pick(riv),AIT.rbSnark,{});if(rnd()<.7)reply(r1,pid,AIT.gloatBack,{});if(rnd()<.5)reply(p,'tr',AIT.trDom,{})}});
  const tier=!ub?'dnf':ub.pos===1?'win':ub.pos<=3?'pod':pts>0?'pts':mine.some(e=>e.st==='out')?'dnf':'none';
- const vu={...v};const u1=post('u1',aiF(pick(AIT['u1'+tier[0].toUpperCase()+tier.slice(1)]),vu),{rel:tier==='win'?3:tier==='pod'?2.2:1.2,tag:'usr',img:tier==='win'||tier==='pod'?{big:'P'+ub.pos,sub:ut.name.toUpperCase(),c:ut.color}:null,ig:tier==='win'||tier==='pod'});
+ const u1=post('u1',aiF(pick(AIT['u1'+tier[0].toUpperCase()+tier.slice(1)]),v),{rel:tier==='win'?3:tier==='pod'?2.2:1.2,tag:'usr'});
  if(['win','pod','pts'].includes(tier)&&rnd()<.7){const r1=reply(u1,'tr',AIT.trUsr,{});reply(r1,'u1',AIT.defU,{})}
- const lost=ub&&ub.grid-ub.pos<0;if(lost||tier==='none'||tier==='dnf'){const c=post('u2',aiF(pick(AIT.u2Bad),vu),{rel:1,tag:'usr'});if(rnd()<.6)reply(c,'u1',['그래도 응원하자 비판만 하지 말고','감독이 다 보고 판단했겠지 결과론 그만','한 경기로 판단하긴 이르다'],{})}
- else if(rnd()<.6)post('u2',aiF(pick(AIT.u2Ok),vu),{rel:.9,tag:'usr'});
- // 4) 분석 · 인사이더 · 어그로 · 짤 · 뉴비
- post('an',aiF(pick(AIT.anFl),v),{rel:1.2,tag:'an',img:v.flt?{big:v.flt,sub:'FASTEST LAP · '+v.fc,c:'#7a2ff0'}:null,ig:!!v.flt});if(rnd()<.6)post('an',aiF(pick(AIT.anUsr),v),{rel:.8,tag:'usr'});
+ const lost=ub&&ub.grid-ub.pos<0;const bad=lost||tier==='none'||tier==='dnf';
+ if(bad){const c=post('u2',aiF(pick(AIT.u2Bad),v),{rel:1,tag:'usr'});if(rnd()<.6)reply(c,'u1',['그래도 응원하자 까기만 하지 말고','결과론 그만 ㅋㅋ','한 경기로 판단하긴 이름'],{})}
+ else if(rnd()<.6)post('u2',aiF(pick(AIT.u2Ok),v),{rel:.9,tag:'usr'});
+ post('an',aiF(pick(AIT.anFl),v),{rel:1.2,tag:'an',img:v.flt?{big:v.flt,sub:'FASTEST LAP · '+v.fk,c:'#7a2ff0'}:null});if(rnd()<.6)post('an',aiF(pick(AIT.anUsr),v),{rel:.8,tag:'usr'});
  {const nw=(S.rnews||[]).filter(n=>n.y===y&&n.r>=rd);const rt=nw.length?teamById(nw[0].t).name:teamById(pick(['mcl','fer','rbr','mer','wil','ast'])).name;post('in',aiF(pick(AIT.inR),{...v,rt,rp:nw.length?nw[0].part:pick(RPK)}),{rel:1.3,tag:'rumor'})}
- if(rnd()<.85){const k=wn>=3&&['mcl','rbr','mer','fer'].includes(wt.id)?'trMcl':pick(['trAny','trAny','trMcl']);post('tr',aiF(pick(AIT[k]),v),{rel:.9,tag:'tr'})}
- {const mk=scN?'mmSc':rain?'mmRain':outs.length&&rnd()<.5?'mmDnf':ustops.some(s=>s>3.6)?'mmPit':'mmAny';const big={mmSc:'🚨',mmRain:'☔',mmDnf:'💥',mmPit:'⏱️',mmAny:'😂'}[mk];post('mm',aiF(pick(AIT[mk]),{...v,s:Math.max(...ustops,0).toFixed(1)}),{rel:1.5,img:{big,sub:'오늘의 짤',c:'#2a2f38'},ig:true,tag:'meme'})}
+ if(rnd()<.85){const k=wn>=3&&['mcl','rbr','mer','fer'].includes(wt.id)?'trDom':pick(['trAny','trAny','trDom']);post('tr',aiF(pick(AIT[k]),v),{rel:.9,tag:'tr'})}
+ const mk=scN?'mmSc':rain?'mmRain':outs.length&&rnd()<.5?'mmDnf':ustops.some(s=>s>3.6)?'mmPit':'mmAny';const mmBig={mmSc:'🚨',mmRain:'☔',mmDnf:'💥',mmPit:'⏱️',mmAny:'😂'}[mk];
+ const mmText=aiF(pick(AIT[mk]),{...v,s:Math.max(...ustops,0).toFixed(1)});
+ post('mm',mmText,{rel:1.5,img:{big:mmBig,sub:'오늘의 짤',c:'#2a2f38'},tag:'meme'});
  if(rnd()<.7){const qi=Math.floor(rnd()*AIT.nbQ.length);const q=post('nb',aiF(AIT.nbQ[qi],v),{rel:.5,tag:'nb'});reply(q,'an',[AIT.anA[qi===1?1:qi===3?2:0]],{rel:.9})}
- // 5) 지난 예언 정산 → 새 예언
- A.preds.filter(p=>p.y===y&&p.r===rd).forEach(p=>{const ps=A.st[p.pid];ps.try++;const hit=D(w.id).code===p.code;const vv={...v,pc:p.code,who:aiPer(p.pid).h.slice(1)};
-  if(hit){ps.hit++;ps.fol=Math.round(ps.fol*1.04+300);post(p.pid,aiF(pick(AIT.predHit),vv),{rel:1.8,tag:'pred'})}else{const m=post('tr',aiF(pick(AIT.predMiss),vv),{rel:.8,tag:'pred'});ps.fol=Math.round(ps.fol*.99)}});
+ A.preds.filter(p=>p.y===y&&p.r===rd).forEach(p=>{const ps=A.st[p.pid];ps.try++;const hit=D(w.id).code===p.code;const vv={...v,pk:p.k||KN[p.code]||p.code,who:aiPer(p.pid).h.slice(1)};
+  if(hit){ps.hit++;ps.fol=Math.round(ps.fol*1.04+300);post(p.pid,aiF(pick(AIT.predHit),vv),{rel:1.8,tag:'pred'})}else{post('tr',aiF(pick(AIT.predMiss),vv),{rel:.8,tag:'pred'});ps.fol=Math.round(ps.fol*.99)}});
  A.preds=A.preds.filter(p=>!(p.y===y&&p.r<=rd));
  if(nxt){const top=S.teams.slice().sort((a,b)=>perfOf(b)-perfOf(a)).slice(0,4);[pick(['an','tr','mcl','fer','rbr','mer']),pick(['u1','nb','ast','in'])].forEach((pid,i)=>{const P=AIP.find(x=>x.id===pid);let t=P.tm&&teamById(P.tm)?teamById(P.tm):pick(top);if(P.tm==='usr'&&rnd()<.5)t=pick(top);const dr=t.drivers.slice().sort((a,b)=>S.drivers[b].skill-S.drivers[a].skill)[0];if(!dr)return;const code=S.drivers[dr].code;
-  post(pid,aiF(pick(AIT.predWin),{...v,pc:code}),{rel:.9,tag:'pred',min:60+i*20});A.preds.push({y,r:rd+1,pid,code})})}
+  post(pid,aiF(pick(AIT.predWin),{...v,pk:knOf(dr)}),{rel:.9,tag:'pred',min:60+i*20});A.preds.push({y,r:rd+1,pid,code,k:knOf(dr)})})}
  out.forEach(p=>{p.rp+=p.to?0:Math.round(p.l*.01*rnd())});
+ /* ---------- Instagram: 게시물 + 댓글로 반응 ---------- */
+ const cmt=(pid,arr,lk,vv)=>({pid,t:aiF(pick(arr),vv||v),l:Math.round(lk*(.3+rnd()*1.4)),re:[]});
+ const fanCm=(arr,lk)=>{const h=pick(FANH);return {fan:h,t:aiF(pick(arr),v),l:Math.round(lk*(.2+rnd())),re:[]}};
+ const sortC=L=>L.sort((a,b)=>b.l-a.l);
+ // ① 결과 게시물 (언론)
+ {const L=[];const wf=AIP.find(x=>x.tm===wt.id);L.push(wf?cmt(wf.id,AICM.win,900):fanCm(AICM.win,700));
+  if(p2t){const sf=AIP.find(x=>x.tm===p2t.id);const c=sf?cmt(sf.id,AICM.salt,500):fanCm(AICM.salt,400);if(wf&&rnd()<.7)c.re.push(cmt(wf.id,AIT.gloatBack,200));L.push(c)}
+  if(teamById('fer')&&wt.id!=='fer'){const c=cmt('fer',AICM.tif,450);if(rnd()<.7)c.re.push(cmt('tr',['ㅋㅋㅋ 매년 듣는다','내년에도 그 말 할 듯','포르자 (울면서)'],300));L.push(c)}
+  const t1=cmt('tr',wn>=3?['{tw} 독주 지겹다 ㅋㅋ','{tw}컵 개최 축하드립니다 ㅋㅋ']:AICM.tr,600);t1.re.push(fanCm(['어그로 무시하셈','또 너냐 ㅋㅋ','신고함'],200));L.push(t1);
+  for(let i=0;i<5;i++)L.push(fanCm(AICM.gen,300));
+  if(rnd()<.6){const q=cmt('nb',AICM.nbq,120);q.re.push(cmt('an',AICM.nba,260));L.push(q)}
+  if(ub&&ub.pos<=10)L.push(cmt('u1',['{T}도 P{ub} 했다 다들 봐라 🔥','우리 {T} 언급 왜 없음 P{ub}인데'],200));
+  post('jr',aiF(pick(AIT.jrWin),v),{min:3,rel:2.4,ig:true,tag:'ig',img:{big:'P1 '+D(w.id).code,sub:tr.n.toUpperCase()+' GRAND PRIX',c:wt.color},cm:sortC(L)})}
+ // ② 우리 팀 공식 계정
+ {const L=[];const good=['win','pod','pts'].includes(tier);
+  L.push(cmt('u1',AIT['u1'+tier[0].toUpperCase()+tier.slice(1)],700));
+  if(bad||rnd()<.35){const c=cmt('u2',bad?AICM.crit:AIT.u2Ok,350);if(bad){c.re.push(cmt('u1',AICM.def,220));if(rnd()<.6)c.re.push(fanCm(['냉정파 말도 일리 있음','둘 다 진정해라 ㅋㅋ','ㅇㅈ 오늘은 좀 별로였음'],120))}L.push(c)}
+  for(let i=0;i<3;i++)L.push(fanCm(good?AICM.usrGood:AICM.usrBad,good?400:180));
+  if(good&&rnd()<.75){const c=cmt('tr',AIT.trUsr,300);c.re.push(cmt('u1',AIT.defU,250));if(rnd()<.5)c.re.push(fanCm(['어그로 끌지 마라','점수는 거짓말 안 함 ㅋㅋ'],120));L.push(c)}
+  const tf=pick(['mcl','rbr','mer','ast']);if(teamById(tf))L.push(cmt(tf,good?['신생팀 ㅁㅌㅊ? 좀 치네','다음엔 우리가 앞에 있음 ㅋㅋ','{T} 차 생각보다 빠르네']:['힘내라 신생팀','다음 라운드엔 될 거임'],180));
+  const cap=tier==='win'?`🏆 P${ub.pos}! ${tr.n}에서 쓴 우리 역사. 함께해 준 모든 크루와 팬에게`:tier==='pod'?`🍾 P${ub.pos} 포디움. ${tr.n}, 잊지 못할 일요일`:tier==='pts'?`+${pts}점. ${tr.n}에서 한 걸음 더`:`${tr.n}. 오늘은 우리 날이 아니었습니다. 다음 라운드에서 다시`;
+  post('off',cap,{min:15,rel:tier==='win'?3:tier==='pod'?2:1,ig:true,tag:'ig',img:{big:ub?'P'+ub.pos:'DNF',sub:ut.name.toUpperCase(),c:ut.color},cm:sortC(L)})}
+ // ③ 짤 계정
+ {const L=[];for(let i=0;i<4;i++)L.push(fanCm(AICM.mm,500));const c=fanCm(['이거 {T} 얘기 아님? ㅋㅋ','ㅋㅋㅋ 오늘 레이스 요약 이거 하나면 됨'],300);c.re.push(cmt('mm',['정답 ㅋㅋㅋ','노코멘트 하겠습니다 ㅋㅋ'],400));L.push(c);if(rnd()<.6)L.push(cmt('tr',['짤 재탕 아님?','이번 건 좀 약하다'],150));
+  post('mm',mmText,{min:40,rel:1.8,ig:true,tag:'ig',img:{big:mmBig,sub:'오늘의 짤',c:'#2a2f38'},cm:sortC(L)})}
  A.feed=A.feed.filter(p=>!(p.y===y&&p.r===rd)).concat(out);
  const keep=new Set(S.results.slice(-8).map(r=>S.year+'-'+r.round));A.feed=A.feed.filter(p=>p.y!==y||keep.has(p.y+'-'+p.r)||p.r===rd);if(A.feed.length>420)A.feed=A.feed.slice(-420);
  RR.ai=out.length}
 /* ---- 화면 ---- */
-function aiAv(P,sz){const t=P.tm?teamById(P.tm):null;const bg=t?t.color:({jr:'#e10600',in:'#6b4cff',an:'#1fd35a',tr:'#ff8a00',mm:'#ff3d8b',nb:'#8a919c'}[P.ty]||'#2a2f38');return `<span class="xav" style="background:${bg};color:${inkFor(bg)};${sz?`width:${sz}px;height:${sz}px`:''}">${esc(P.n[0])}</span>`}
+function aiAv(P,sz){const t=P.tm?teamById(P.tm):null;const bg=t?t.color:({jr:'#e10600',in:'#6b4cff',an:'#1fd35a',tr:'#ff8a00',mm:'#ff3d8b',nb:'#8a919c'}[P.ty]||'#3a3f48');return `<span class="xav" style="background:${bg};color:${inkFor(bg)};${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px`:''}">${esc(P.n[0])}</span>`}
 function aiTime(p){return p.min<60?p.min+'분':Math.floor(p.min/60)+'시간'}
 function aiPostHTML(p,kids,depth){const P=aiPer(p.pid);const A=aiS();
  const img=p.img?`<div class="xim" style="--c:${p.img.c}"><b>${esc(p.img.big)}</b><span>${esc(p.img.sub)}</span></div>`:'';
@@ -3517,27 +3579,32 @@ function aiPostHTML(p,kids,depth){const P=aiPer(p.pid);const A=aiS();
   ${kids.length?`<div class="xkids">${kids.map(k=>aiPostHTML(k.p,k.kids,depth+1)).join('')}</div>`:''}</div></article>`}
 function aiTree(posts){const by={};posts.forEach(p=>by[p.id]={p,kids:[]});const roots=[];posts.forEach(p=>{if(p.to&&by[p.to])by[p.to].kids.push(by[p.id]);else roots.push(by[p.id])});
  const srt=n=>{n.kids.sort((a,b)=>a.p.min-b.p.min);n.kids.forEach(srt)};roots.forEach(srt);return roots}
-function aiIGHTML(p){const P=aiPer(p.pid);return `<article class="igp"><div class="igh2">${aiAv(P,28)}<b>${esc(P.h.slice(1))}</b>${P.v?'<span class="xv">✓</span>':''}<span class="muted" style="margin-left:auto;font-size:12px">${aiTime(p)}</span></div>
- <div class="xim sq" style="--c:${p.img.c}"><b>${esc(p.img.big)}</b><span>${esc(p.img.sub)}</span></div>
- <div class="igb"><div>♥ <b>${fmtK(p.l*3)}</b>명이 좋아합니다</div><div><b>${esc(P.h.slice(1))}</b> ${esc(p.t)}</div><div class="muted" style="font-size:12px">댓글 ${fmtK(p.rp+Math.round(p.l*.05))}개 모두 보기</div></div></article>`}
+function igWho(c){if(c.fan)return {n:c.fan[1],h:c.fan[0],av:`<span class="xav" style="background:#3a3f48;width:30px;height:30px;font-size:12px">${esc(c.fan[1][0])}</span>`,v:0};const P=aiPer(c.pid);return {n:P.n,h:P.h.slice(1),av:aiAv(P,30),v:P.v}}
+function igCmHTML(c,re){const w=igWho(c);return `<div class="igc2 ${re?'re':''}">${w.av}<div class="igct"><div><b>${esc(w.h)}</b>${w.v?'<span class="xv">✓</span>':''} ${esc(c.t)}</div><div class="igcm"><span>좋아요 ${fmtK(c.l)}개</span><span>답글 달기</span></div>
+ ${c.re&&c.re.length?`<div class="igre">${c.re.map(x=>igCmHTML(x,1)).join('')}</div>`:''}</div><span class="igh" aria-hidden="true">♡</span></div>`}
+function aiIGHTML(p){const P=aiPer(p.pid);const cm=p.cm||[];const n=cm.reduce((s,c)=>s+1+(c.re?c.re.length:0),0);
+ return `<article class="igp2"><div class="igm2"><div class="xim sq" style="--c:${p.img.c}"><b>${esc(p.img.big)}</b><span>${esc(p.img.sub)}</span></div></div>
+ <div class="igs2"><div class="igh2">${aiAv(P,32)}<b>${esc(P.h.slice(1))}</b>${P.v?'<span class="xv">✓</span>':''}<span class="muted" style="margin-left:auto;font-size:12px">${aiTime(p)}</span></div>
+  <div class="igcl"><div class="igc2 cap">${aiAv(P,30)}<div class="igct"><div><b>${esc(P.h.slice(1))}</b> ${esc(p.t)}</div></div></div>${cm.map(c=>igCmHTML(c,0)).join('')}</div>
+  <div class="igf2"><div class="iga">♡ 💬 ↗</div><b>좋아요 ${fmtK(p.l*3)}개</b><small class="muted">댓글 ${n}개 · ${aiTime(p)} 전</small></div></div></article>`}
 function viewSNS(m){const A=aiS();const rs=[...new Set(A.feed.filter(p=>p.y===S.year).map(p=>p.r))].sort((a,b)=>b-a);
- if(!rs.length){m.innerHTML=`<div class="card"><div class="body"><h3 style="margin-bottom:6px">AI 커뮤니티</h3><p class="muted" style="margin:0">첫 그랑프리가 끝나면 가상 유저들이 반응을 올리기 시작합니다. 팀 팬, 기자, 분석가, 어그로꾼, 짤 계정이 서로 싸우고, 다음 GP를 예언하고, 예언이 맞으면 팔로워가 늘어납니다.</p></div></div>`;return}
+ if(!rs.length){m.innerHTML=`<div class="card"><div class="body"><h3 style="margin-bottom:6px">AI 커뮤니티</h3><p class="muted" style="margin:0">첫 그랑프리가 끝나면 가상 유저들이 반응을 올리기 시작합니다. 팀 팬, 기자, 분석가, 어그로꾼, 짤 계정이 X에선 답글로, 인스타에선 댓글로 싸우고, 다음 GP를 예언합니다.</p></div></div>`;return}
  const r=S.ui.aiR&&rs.includes(S.ui.aiR)?S.ui.aiR:rs[0];const mode=S.ui.aiM||'x';const flt=S.ui.aiF||'all';
- let ps=A.feed.filter(p=>p.y===S.year&&p.r===r);const res=S.results.find(x=>x.round===r);const tr=res?TR(res.track):null;
- const roots=aiTree(ps).filter(n=>flt==='all'||(flt==='usr'?(n.p.tag==='usr'||['u1','u2'].includes(n.p.pid)):flt==='fan'?n.p.tag==='fan':flt==='pred'?n.p.tag==='pred':true)).sort((a,b)=>(b.p.l+b.kids.length*400)-(a.p.l+a.kids.length*400));
- const lb=AIP.map(p=>({P:aiPer(p.id),s:A.st[p.id]})).sort((a,b)=>b.s.fol-a.s.fol);
- const trend={};ps.forEach(p=>{(p.t.match(/[A-Z]{3}/g)||[]).forEach(c=>{if(Object.values(S.drivers).some(d=>d.code===c))trend['#'+c]=(trend['#'+c]||0)+p.l});});if(tr)trend['#'+tr.n+'GP']=ps.reduce((s,p)=>s+p.l,0);
- const ig=ps.filter(p=>p.img);
+ const ps=A.feed.filter(p=>p.y===S.year&&p.r===r);const xs=ps.filter(p=>!p.ig),ig=ps.filter(p=>p.ig&&p.img);const res=S.results.find(x=>x.round===r);const tr=res?TR(res.track):null;
+ const roots=aiTree(xs).filter(n=>flt==='all'||(flt==='usr'?(n.p.tag==='usr'||['u1','u2'].includes(n.p.pid)):flt==='fan'?n.p.tag==='fan':flt==='pred'?n.p.tag==='pred':true)).sort((a,b)=>(b.p.l+b.kids.length*400)-(a.p.l+a.kids.length*400));
+ const lb=AIP.filter(p=>p.ty!=='off').map(p=>({P:aiPer(p.id),s:A.st[p.id]})).sort((a,b)=>b.s.fol-a.s.fol);
+ const trend={};const addT=t=>{Object.entries(KN).forEach(([c,k])=>{if(t.includes(k))trend['#'+k]=(trend['#'+k]||0)+1})};xs.forEach(p=>{addT(p.t);trend['#'+(tr?tr.n+'GP':'F1')]=(trend['#'+(tr?tr.n+'GP':'F1')]||0)+2});ig.forEach(p=>(p.cm||[]).forEach(c=>addT(c.t)));
+ const ncm=ig.reduce((s,p)=>s+(p.cm||[]).reduce((a,c)=>a+1+(c.re?c.re.length:0),0),0);
  m.innerHTML=`<div class="xg"><aside class="xl"><div class="card"><header>그랑프리별 반응</header><div class="body xrl">${rs.map(x=>{const rr=S.results.find(q=>q.round===x);const t=rr?TR(rr.track):null;return `<button class="xr" data-act="air" data-v="${x}" aria-pressed="${x===r}"><span class="num">R${x}</span>${t?(FLAG[t.id]||'')+' '+esc(t.n):''}</button>`}).join('')}</div></div>
-  <div class="card"><header>트렌드</header><div class="body trends" style="display:flex">${Object.entries(trend).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,n],i)=>`<span class="${i<2?'hot':''}">${esc(k)}<small>${fmtK(n)}</small></span>`).join('')}</div></div></aside>
- <section class="xc"><div class="xtop"><div><b class="d">${tr?(FLAG[tr.id]||'')+' '+esc(tr.n)+' GP 이후':'반응'}</b><small class="muted"> · 게시물 ${ps.length}개</small></div>
+  <div class="card"><header>트렌드</header><div class="body trends" style="display:flex">${Object.entries(trend).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,n],i)=>`<span class="${i<2?'hot':''}">${esc(k)}<small>${fmtK(n*1370)}</small></span>`).join('')}</div></div></aside>
+ <section class="xc"><div class="xtop"><div><b class="d">${tr?(FLAG[tr.id]||'')+' '+esc(tr.n)+' GP 이후':'반응'}</b><small class="muted"> · ${mode==='x'?'게시물 '+xs.length+'개':'댓글 '+ncm+'개'}</small></div>
   <div class="seg"><button data-act="aim" data-v="x" aria-pressed="${mode==='x'}">X 타임라인</button><button data-act="aim" data-v="ig" aria-pressed="${mode==='ig'}">Instagram</button></div></div>
-  ${mode==='x'?`<div class="seg" style="margin:0 0 10px">${[['all','전체'],['usr','우리 팀'],['fan','팬 전쟁'],['pred','예언']].map(([k,l])=>`<button data-act="aif" data-v="${k}" aria-pressed="${flt===k}">${l}</button>`).join('')}</div><div class="xfeed">${roots.map(n=>aiPostHTML(n.p,n.kids,0)).join('')||'<p class="muted">해당하는 게시물이 없습니다.</p>'}</div>`
-   :`<div class="igg">${ig.map(aiIGHTML).join('')||'<p class="muted">이번 GP엔 사진 게시물이 없습니다.</p>'}</div>`}</section>
- <aside class="xr2"><div class="card"><header>계정 순위 · 팔로워</header><div class="body xlb">${lb.map((x,i)=>`<div class="xlr">${aiAv(x.P,26)}<div style="min-width:0"><b>${esc(x.P.n)}</b>${x.P.v?'<span class="xv">✓</span>':''}<small class="muted">${esc(x.P.h)}${x.s.try?` · 예언 ${x.s.hit}/${x.s.try}`:''}</small></div><span class="num">${fmtK(x.s.fol)}</span></div>`).join('')}</div></div>
-  <div class="card"><header>대기 중인 예언</header><div class="body">${A.preds.length?A.preds.map(p=>`<div class="xlr" style="grid-template-columns:auto 1fr auto">${aiAv(aiPer(p.pid),22)}<small>${esc(aiPer(p.pid).n)}</small><b class="num">R${p.r} ${esc(p.code)}</b></div>`).join(''):'<p class="muted" style="margin:0;font-size:13px">없음</p>'}</div></div></aside></div>`}
-function aiTeaserHTML(r){const A=S.ai;if(!A)return '';const ps=A.feed.filter(p=>p.y===S.year&&p.r===r.round&&!p.to).sort((a,b)=>b.l-a.l).slice(0,3);if(!ps.length)return '';
- return `<div class="card" style="margin-bottom:16px"><header>AI 커뮤니티 반응<span class="sp"></span><button class="btn sm primary" data-act="tab" data-v="sns">전체 보기 · ${A.feed.filter(p=>p.y===S.year&&p.r===r.round).length}개</button></header><div class="body xfeed" style="display:grid;gap:0">${ps.map(p=>aiPostHTML(p,[],0)).join('')}</div></div>`}
+  ${mode==='x'?`<div class="seg" style="margin:0 0 10px">${[['all','전체'],['usr','우리 팀'],['fan','팬 전쟁'],['pred','예언']].map(([k,l])=>`<button data-act="aif" data-v="${k}" aria-pressed="${flt===k}">${l}</button>`).join('')}</div><div class="xfeed">${roots.map(n=>aiPostHTML(n.p,n.kids,0)).join('')||'<p class="muted" style="padding:14px">해당하는 게시물이 없습니다.</p>'}</div>`
+   :`<div class="igl">${ig.map(aiIGHTML).join('')||'<p class="muted">이 라운드는 이전 버전에서 저장돼 인스타 댓글이 없습니다. 다음 GP부터 생성됩니다.</p>'}</div>`}</section>
+ <aside class="xr2"><div class="card"><header>계정 순위 · 팔로워</header><div class="body xlb">${lb.map(x=>`<div class="xlr">${aiAv(x.P,26)}<div style="min-width:0"><b>${esc(x.P.n)}</b>${x.P.v?'<span class="xv">✓</span>':''}<small class="muted">${esc(x.P.h)}${x.s.try?` · 예언 ${x.s.hit}/${x.s.try}`:''}</small></div><span class="num">${fmtK(x.s.fol)}</span></div>`).join('')}</div></div>
+  <div class="card"><header>대기 중인 예언</header><div class="body">${A.preds.length?A.preds.map(p=>`<div class="xlr" style="grid-template-columns:auto 1fr auto">${aiAv(aiPer(p.pid),22)}<small>${esc(aiPer(p.pid).n)}</small><b class="num">R${p.r} ${esc(p.k||KN[p.code]||p.code)}</b></div>`).join(''):'<p class="muted" style="margin:0;font-size:13px">없음</p>'}</div></div></aside></div>`}
+function aiTeaserHTML(r){const A=S.ai;if(!A)return '';const ps=A.feed.filter(p=>p.y===S.year&&p.r===r.round&&!p.to&&!p.ig).sort((a,b)=>b.l-a.l).slice(0,3);if(!ps.length)return '';
+ return `<div class="card" style="margin-bottom:16px"><header>AI 커뮤니티 반응<span class="sp"></span><button class="btn sm primary" data-act="tab" data-v="sns">전체 보기</button></header><div class="xfeed" style="display:grid;gap:0">${ps.map(p=>aiPostHTML(p,[],0)).join('')}</div></div>`}
 
 function raceShellHTML(){
  const rt=S.ui.rtab||'feed';const tb=(k,l)=>`<button role="tab" data-act="rtab" data-v="${k}" aria-selected="${rt===k}">${l}</button>`;
