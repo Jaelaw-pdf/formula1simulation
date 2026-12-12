@@ -6,7 +6,7 @@
 <meta name="description" content="F1 중계 화면 스타일 시즌 디렉터 시뮬레이션">
 <title>PitWall 디렉터</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
 html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -800,15 +800,162 @@ table.setlog{font-size:12px}table.setlog td,table.setlog th{padding:2px 6px}
   .fr{grid-template-columns:34px minmax(0,1fr) 40px;grid-template-areas:"r t p" "c c c"}.fr-r{grid-area:r}.fr-t{grid-area:t}.fr-p{grid-area:p}.fr-c{grid-area:c;justify-content:flex-start}
   .cpts{font-size:20px}.ci summary{padding:10px}.tli{grid-template-columns:26px minmax(0,1fr);gap:8px}.node{width:26px;height:26px}.tl::before{left:12px}}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
+
+/* ================= F1 MANAGER THEME (UI 개편) ================= */
+:root{--bg:#0b0c0f;--panel:#14161b;--panel-2:#1c1f26;--panel-3:#23272f;--line:rgba(255,255,255,.06);--line-2:rgba(255,255,255,.12);
+ --fg:#f2f3f5;--muted:#9aa0aa;--dim:#6b717c;--f-num:"Barlow Semi Condensed","Titillium Web",system-ui,sans-serif;--f-mono:var(--f-num);
+ --s-p:#b45cff;--s-g:#1fd35a;--s-y:#ffd12e}
+body{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1680px}
+.num,.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+/* 상단 팀 본부 바 */
+.hq{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#08090b;border-bottom:1px solid var(--line);
+ margin-left:calc(-1 * max(20px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(20px,env(safe-area-inset-right,0px)));
+ padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.hq .in{max-width:1680px;margin:0 auto;display:flex;align-items:center;gap:22px;min-height:60px}
+.hq .tm{display:flex;align-items:center;gap:10px;flex:none}
+.hq .tm i{width:6px;height:30px;background:var(--team);border-radius:1px}
+.hq .tm b{font-family:var(--f-disp);font-weight:900;font-size:17px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hq .tm small{display:block;font-family:var(--f-num);color:var(--muted);font-size:12px;letter-spacing:.04em;line-height:1}
+.hq nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.hq nav button{background:none;border:0;padding:20px 13px 18px;color:var(--muted);font-family:var(--f-disp);font-weight:600;font-size:14px;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent;display:flex;align-items:center;gap:6px}
+.hq nav button:hover{color:var(--fg)}
+.hq nav button[aria-current="page"]{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 var(--team)}
+.hq nav .cnt{background:var(--panel-3);border-radius:2px;padding:0 6px;font-family:var(--f-num);font-size:12px;color:var(--fg);line-height:18px}
+.hq nav .cnt.live{background:var(--f1red);color:#fff}
+.hq .rt{display:flex;align-items:center;gap:16px;flex:none;font-family:var(--f-num);font-size:14px;color:var(--muted);white-space:nowrap}
+.hq .rt b{color:#fff;font-weight:600}
+.hq .rt .live{background:var(--f1red);color:#fff;font-family:var(--f-disp);font-weight:900;font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:2px}
+.hq .gear{background:none;border:0;color:var(--muted);padding:6px;display:grid;place-items:center}
+.hq .gear svg{width:18px;height:18px}
+.hq .gear[aria-current="page"]{color:#fff}
+main{padding-top:16px}
+.gfoot{margin-top:28px;color:var(--dim);font-size:11px;border-top:1px solid var(--line);padding-top:12px}
+/* 패널·버튼·세그먼트 */
+.card{background:var(--panel);border:0;border-radius:4px}
+.card>header{background:#181b21;border-bottom:0;border-radius:4px 4px 0 0;color:#cfd3da;font-size:12px;letter-spacing:.1em;padding:10px 14px}
+.btn{border:1px solid transparent;background:var(--panel-3);border-radius:3px;font-weight:700}
+.btn:hover{border-color:var(--line-2);background:#2a2f38}
+.btn.primary{background:var(--team);border-color:var(--team);color:var(--team-ink)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.red{background:var(--f1red);border-color:var(--f1red)}
+.seg{border:0;background:#0b0c0f;border-radius:3px;padding:2px;gap:2px}
+.seg button{border-radius:2px;color:var(--muted);padding:4px 10px}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--panel-3);color:#fff;box-shadow:inset 0 -2px 0 var(--team)}
+.pill{border-radius:2px;border-color:var(--line-2);background:rgba(255,255,255,.03)}
+th{border-bottom:1px solid var(--line-2);color:var(--dim)}
+td{border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+tr.me td{background:color-mix(in srgb,var(--team) 18%,transparent)!important}
+.opt,.alloc .a,.cand,.dcard,.field input[type=text],.field input[type=number],.field select{border-color:var(--line-2)}
+.next{background:linear-gradient(90deg,#16181d,#111317);border:0;border-left:4px solid var(--f1red)}
+.diff,.fc div,.qpred,.brief,.sopt,.stn,.adv{background:#0e1014}
+/* 섹터 색 (보라=전체 최고 · 초록=개인 최고 · 노랑=그 외) */
+.sx{display:flex;gap:2px;justify-content:center}
+.sx i{width:8px;height:12px;border-radius:1px;background:#2a2e36}
+.sx i.p{background:var(--s-p)}.sx i.g{background:var(--s-g)}.sx i.y{background:var(--s-y)}
+.lt-p{color:var(--s-p)!important}.lt-g{color:var(--s-g)!important}.lt-y{color:var(--s-y)!important}
+.secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:4px}
+.secs>div{background:#0e1014;border-radius:2px;padding:3px 6px;border-top:2px solid #2a2e36;display:grid;line-height:1.15}
+.secs>div.p{border-top-color:var(--s-p)}.secs>div.g{border-top-color:var(--s-g)}.secs>div.y{border-top-color:var(--s-y)}
+.secs small{font-family:var(--f-disp);font-size:10px;letter-spacing:.08em;color:var(--dim)}
+.secs b{font-family:var(--f-num);font-weight:600;font-size:14px}
+.secs>div.p b{color:var(--s-p)}.secs>div.g b{color:var(--s-g)}.secs>div.y b{color:var(--s-y)}
+/* ===== 레이스 HUD (한 화면) ===== */
+.rhud .raceh{margin-bottom:8px}
+.rhud .raceh h2{font-size:20px}
+.hud{background:#111318;border-radius:4px;padding:6px;gap:6px;margin-bottom:8px}
+.hud>div{background:transparent;border:0;padding:4px 10px}
+.flag{border-radius:2px;min-width:130px;font-size:13px}
+.flag[data-f=G]{background:#13a24a;color:#03130a}
+.lapc b{font-family:var(--f-num);font-size:26px;font-weight:700}
+.rgrid{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr) minmax(0,340px);gap:8px;align-items:start}
+.rcenter{display:grid;gap:8px;min-width:0}
+.rright{display:flex;flex-direction:column;min-width:0;height:var(--rh,680px)}
+.rtabs{display:flex;background:#181b21;border-radius:4px 4px 0 0}
+.rtabs button{flex:1;background:none;border:0;padding:10px 4px;color:var(--muted);font-family:var(--f-disp);font-weight:700;font-size:13px;box-shadow:inset 0 -2px 0 transparent;display:flex;align-items:center;justify-content:center;gap:5px}
+.rtabs button[aria-selected="true"]{color:#fff;box-shadow:inset 0 -2px 0 var(--team)}
+.rtabs .dot{width:7px;height:7px;border-radius:50%;background:var(--f1red);animation:blink 1s infinite}
+.rpane{flex:1;min-height:0;overflow-y:auto}
+.rpane[hidden]{display:none}
+.rright .feed{max-height:none}
+.tower-card .tower{background:var(--panel)}
+.tw{grid-template-columns:28px 18px 4px minmax(0,1fr) 30px 64px 62px;height:26px;padding:0 8px 0 6px;font-size:13px;border-bottom:0}
+.tw:nth-child(even){background:rgba(255,255,255,.018)}
+.tw .p{background:none;color:#fff;font-family:var(--f-num);font-weight:700;font-size:15px;line-height:22px}
+.tw .d b{font-size:14px}
+.tw .d small{font-size:10px}
+.tw .g{font-family:var(--f-num);font-size:14px}
+.tw .ty em{font-family:var(--f-num);font-size:12px}
+.tw.me{background:color-mix(in srgb,var(--team) 22%,#0b0c0f)!important;box-shadow:inset 3px 0 0 var(--team)}
+.tw.out .p{background:none;color:var(--dim)}
+.cast{border-radius:4px;border:0;background:#111318}
+.mapwrap .card{height:100%}
+.mapwrap .tmap{min-height:0}
+.ctrls{gap:8px}
+.cc{border:0;border-top:3px solid var(--team);padding:10px 12px;gap:7px;background:var(--panel)}
+.cc .top .pos{font-family:var(--f-num);font-weight:700;font-size:34px}
+.cc .gaps{font-family:var(--f-num);font-size:13px}
+.cc .row2{display:grid;grid-template-columns:auto auto;gap:6px 10px;align-items:center;justify-content:space-between}
+.cc details.more{border-top:1px solid var(--line);padding-top:6px}
+.cc details.more summary{cursor:pointer;font-family:var(--f-disp);font-weight:700;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.cc details.more[open]{display:grid;gap:7px}
+.cc .lastl{font-family:var(--f-num);font-size:12px;color:var(--muted)}
+.pausebar{border-radius:4px;background:#1b1e24;border:0;border-top:3px solid var(--team);margin-bottom:0;padding:12px 14px}
+.pausebar.red{background:#2a0503;border-top-color:var(--f1red)}
+.pausebar.ask{border-top-color:var(--s-y)}
+.pausebar>b:first-child{color:var(--team);font-size:12px;letter-spacing:.1em}
+.tord{background:var(--panel);border-radius:4px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+/* 라이브 SNS */
+.snsl{padding:10px 12px;display:grid;gap:10px}
+.buzz{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:end;background:#0e1014;border-radius:3px;padding:8px 10px}
+.buzz b{font-family:var(--f-num);font-size:22px;font-weight:700;line-height:1}
+.buzz small{color:var(--muted);font-size:11px}
+.buzz svg{width:100%;height:36px;display:block;grid-row:1/3;grid-column:2}
+.trends{display:flex;flex-wrap:wrap;gap:4px}
+.trends span{background:#0e1014;border-radius:2px;padding:2px 7px;font-size:12px;font-weight:600}
+.trends span small{font-family:var(--f-num);color:var(--muted);font-weight:500;margin-left:4px}
+.trends span.hot{background:color-mix(in srgb,var(--f1red) 28%,#0e1014)}
+.lsns{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lsns li{background:#0e1014;border-radius:3px;padding:8px 10px;display:grid;gap:4px;border-left:3px solid transparent}
+.lsns li.hype{border-left-color:var(--s-g)}.lsns li.mad{border-left-color:#ff5a4f}.lsns li.shock{border-left-color:var(--s-y)}.lsns li.purple{border-left-color:var(--s-p)}
+.lsns li.new{animation:snsIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes snsIn{0%{opacity:0;transform:translateX(18px);background:#232833}100%{opacity:1;transform:none}}
+.lsns .sh{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0}
+.lsns .sh b{white-space:nowrap}
+.lsns .sh .h{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lsns .sh .when{margin-left:auto;color:var(--dim);font-family:var(--f-num);white-space:nowrap}
+.lsns .av{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;background:#2a2f38;flex:none}
+.lsns .st{font-size:13px;line-height:1.45}
+.lsns .sm{display:flex;gap:12px;font-family:var(--f-num);font-size:12px;color:var(--muted)}
+.lsns .sm .lk.up{color:#ff6b8a}
+
+/* 본부(HQ) */
+.pdk-hero{background:linear-gradient(100deg,color-mix(in srgb,var(--team) 22%,#14161b) 0%,#14161b 55%)!important;border:0!important;border-radius:4px;padding:18px 22px;box-shadow:inset 4px 0 0 var(--team)}
+.pdk-hero h2{font-family:var(--f-disp);font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.ph-r{background:#0e1014;border:0;border-top:3px solid var(--f1red);border-left:0}
+.pks{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:8px}
+.pk{border:0;border-radius:4px;background:var(--panel);padding:12px 14px}
+.pk b{font-family:var(--f-num);font-weight:700;font-size:30px}
+.pk .lbl{color:var(--dim)}
+@media (max-width:1280px){.pks{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:620px){.pks{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* map size inside HUD */
+.rhud #tmap{max-height:clamp(190px,calc(100vh - 700px),380px)}
+.tw .d{white-space:nowrap;overflow:hidden}
+.rhud .raceh{margin-bottom:6px}.rhud .raceh>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.rhud .raceh h2{font-size:20px}.rhud .raceh .rd{font-size:12px}
+.rhud .cast{min-height:44px}.rhud .cast-r{display:none}.rhud .cast-m .old{display:none}.rhud .cast-m{font-size:13px}.rhud .cast-l{flex-direction:row;align-items:center;gap:8px}
+.mapwrap{position:relative}
+.mapwrap>#pausebar{position:absolute;left:8px;right:8px;top:44px;z-index:3;max-height:calc(100% - 52px);overflow-y:auto;box-shadow:0 12px 32px rgba(0,0,0,.6);background:rgba(27,30,36,.97)}
+.cc .adv ul{display:none}.cc .adv{padding:6px 8px}.rhud .tmap{background:var(--panel);padding:4px 8px 8px}
+@media (max-width:1180px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rcenter{grid-column:1/-1;grid-row:1}.rright{height:520px}}
+@media (max-width:980px){.hq .in{flex-wrap:wrap;gap:0 14px;padding-top:8px}.hq .tm{flex:1}.hq nav{order:3;flex:0 0 100%;margin:0 -6px}.hq nav button{padding:12px 10px}}
+@media (max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}.rright{height:460px}.hq .rt .bud{display:none}.hq .in{gap:12px}.hq .tm b{font-size:15px}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap">
-  <div class="mark"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18 L12 2 H24 L14 18 Z" fill="#e10600"/><path d="M9 18 L15 8 H20 L14 18 Z" fill="#fff"/></svg>pitwall</div>
-  <div class="crumbs" id="crumbs"></div>
-  <div class="sp"></div>
-  <div class="avatar" id="avatar">JH</div>
-</div></div>
+<header class="hq" id="hq"></header>
 <div class="wrap" id="app"></div>
 
 <script>
@@ -986,7 +1133,9 @@ const RISK={safe:{n:'보수적',mu:.8,sd:.1,fail:.05,cost:.8,atr:.8,dr:-1,d:'검
 const FOCUS={bal:{n:'균형',d:{},am:1,t:'전 구간 고르게'},lo:{n:'저속 코너',d:{lo:1.2,mi:.4,st:-.5},am:1,t:'모나코·싱가포르·헝가리형'},hi:{n:'고속 코너',d:{hi:1.2,mi:.4,lo:-.4},am:1,t:'실버스톤·스즈카·카타르형'},st:{n:'저드래그',d:{st:1.6,lo:-.4,mi:-.3,hi:-.3},am:.5,t:'몬차·라스베이거스·바쿠형'}};
 const SWATCH=['#2f6fed','#00a19c','#7b3fe4','#ff5a1f','#e6007e','#1db954','#f2c200','#5e6ad2'];
 const SPEED={1:3000,2:1600,4:800};
-const TABS=[['overview','패독'],['race','레이스'],['commits','커밋'],['pulls','풀 리퀘스트'],['mgmt','팀 운영'],['sponsors','스폰서'],['contracts','계약'],['insights','인사이트'],['records','기록실'],['settings','설정']];
+const TAGK={OPEN:'진행 중','CI FAILED':'상관성 실패',REVERTED:'취소',MERGED:'투입'};
+function legacyMsg(m){m=String(m||'');return m.replace(/^Initial commit:\s*/,'').replace(/^season-(\d+) 브랜치 시작/,'$1 시즌 개막').replace(/^Open pull request #/,'개발 착수 #').replace(/^Merge pull request #/,'업그레이드 투입 #').replace(/^CI failed #/,'상관성 실패 #').replace(/^Revert #/,'장착 취소 #').replace(/^Hotfix #/,'수정 패치 #').replace(/^Sponsor:\s*/,'').replace(/v(\d+)\.0 릴리스/,'$1 시즌 종료').replace(/^CI 통과/,'트랙 검증 통과')}
+const TABS=[['overview','본부'],['race','레이스 위켄드'],['pulls','차량 개발'],['contracts','드라이버·계약'],['mgmt','시설·스태프'],['sponsors','재정·스폰서'],['commits','시즌 타임라인'],['insights','데이터'],['records','기록실'],['settings','설정']];
 const ICON={
  contracts:'<path d="M4 1.5h6l3 3V14.5H4z M10 1.5v3h3 M6 8h5 M6 11h3" fill="none" stroke="currentColor" stroke-width="1.4"/>',
  mgmt:'<path d="M3 14V7h3v7 M7 14V3h3v11 M11 14V9h3v5 M1.5 14.5h13" fill="none" stroke="currentColor" stroke-width="1.4"/>',
@@ -1216,7 +1365,7 @@ function createTeam(){
  S.teams.push(ut);
  d.drivers.forEach((x,i)=>{const a=drvStat(x);const id='U'+i;S.drivers[id]={id,code:(x.code||codeFrom(x.name)).toUpperCase().slice(0,3),name:x.name.trim()||('Driver '+(i+1)),num:+x.num||(i?2:1),team:'usr',skill:a.skill,growth:a.growth,cap:a.cap,sigma:a.sigma,arch:x.arch,role:a.n,pid:x.pid||null,until:S.year};ut.drivers.push(id)});
  RIVALS.forEach(r=>{const t={id:r.id,name:r.name,color:r.color,perf:r.perf,rel:r.rel,drivers:[]};r.dr.forEach(([c,n,num,sk])=>{const id=r.id+'_'+c;S.drivers[id]={id,code:c,name:n,num,team:r.id,skill:sk,growth:0,cap:sk,sigma:.14+(92-sk)*.004};t.drivers.push(id)});S.teams.push(t)});
- addCommit({kind:'init',msg:'Initial commit: '+ut.name+' 창단',body:`파워유닛 ${pu.n}\n다운포스 ${sp.aero} · 출력 ${sp.power} · 신뢰성 ${sp.rel} · 피트 크루 Lv.${sp.crew}\n드라이버 ${userDrivers().map(x=>'#'+x.num+' '+x.name).join(', ')}\n시즌 ${S.year} · ${S.cal.length}라운드`});
+ addCommit({kind:'init',msg:ut.name+' 창단',body:`파워유닛 ${pu.n}\n다운포스 ${sp.aero} · 출력 ${sp.power} · 신뢰성 ${sp.rel} · 피트 크루 Lv.${sp.crew}\n드라이버 ${userDrivers().map(x=>'#'+x.num+' '+x.name).join(', ')}\n시즌 ${S.year} · ${S.cal.length}라운드`});
  initMgmt();save();applyTheme();go('overview');
 }
 function addCommit(c){c.hash=hex7();c.year=S.year;c.round=S.cur;S.commits.unshift(c)}
@@ -1237,18 +1386,17 @@ function standings(){
 function go(tab){if(S){if(tab!=='race'){pause();qPause()}S.ui.tab=tab;save()}try{history.replaceState(null,'','#'+tab)}catch(e){}render()}
 function render(){
  applyTheme();
- const app=$('#app');
- if(!S){$('#crumbs').innerHTML='<span>새 저장소</span>';$('#avatar').textContent='JH';app.innerHTML=setupHTML();return}
+ const app=$('#app'),hq=$('#hq');
+ if(!S){hq.innerHTML=`<div class="in"><div class="tm"><i></i><div><b>F1 DIRECTOR</b><small>새 팀 창단</small></div></div></div>`;app.innerHTML=setupHTML();return}
  const ut=userTeam();
- $('#crumbs').innerHTML=`<span>${esc(S.owner)}</span><span>/</span><b>${esc(ut.slug)}</b>`;
- $('#avatar').textContent=S.owner.slice(0,2).toUpperCase();
  const live=S.wk&&(S.wk.phase==='race'||S.wk.phase==='sprint')&&S.wk.race&&!S.wk.race.done;
  const openPR=(S.proj||[]).length+(S.ci||[]).length;
- sponOf();const cnt={commits:S.commits.length};if(openPR)cnt.pulls=openPR;if(S.mg&&(S.mg.offer||S.mg.bd.warn))cnt.mgmt='!';if(S.spon.offers.length)cnt.sponsors=S.spon.offers.length;
- app.innerHTML=`<div class="repo"><div class="repo-h"><h1>${esc(S.owner)} / <b>${esc(ut.slug)}</b></h1>
-  <span class="pill">season-${S.year}</span>${(()=>{const t=S.spon.active.find(a=>a.slot==='title');return t?`<span class="pill" style="border-color:${spById(t.sid).c};color:#fff">presented by ${esc(spById(t.sid).n)}</span>`:''})()}<span class="pill">${S.cur<S.cal.length?'R'+(S.cur+1)+' / '+S.cal.length:'시즌 종료'}</span>${live?'<span class="pill live">LIVE</span>':''}</div>
-  <nav class="tabs" aria-label="저장소 탭">${TABS.map(([k,l])=>`<button data-act="tab" data-v="${k}" ${S.ui.tab===k?'aria-current="page"':''}><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[k]}</svg>${l}${cnt[k]!=null?`<span class="cnt">${cnt[k]}</span>`:''}${k==='race'&&live?'<span class="cnt" style="background:var(--f1red)">LIVE</span>':''}</button>`).join('')}</nav></div>
-  <main id="main"></main><footer class="gfoot">PitWall 디렉터 · ${SPON_NOTE} 실제 팀·드라이버 이름 역시 시뮬레이션 설정용입니다.</footer>`;
+ sponOf();const cnt={};if(openPR)cnt.pulls=openPR;if(S.mg&&(S.mg.offer||S.mg.bd.warn))cnt.mgmt='!';if(S.spon.offers.length)cnt.sponsors=S.spon.offers.length;
+ const ttl=S.spon.active.find(a=>a.slot==='title');
+ hq.innerHTML=`<div class="in"><div class="tm"><i></i><div><b>${esc(ut.name)}</b><small>${ttl?'presented by '+esc(spById(ttl.sid).n):'TEAM PRINCIPAL · '+esc(S.owner)}</small></div></div>
+  <nav aria-label="주 메뉴">${TABS.filter(([k])=>k!=='settings').map(([k,l])=>`<button data-act="tab" data-v="${k}" ${S.ui.tab===k?'aria-current="page"':''}>${l}${k==='race'&&live?'<span class="cnt live">LIVE</span>':cnt[k]!=null?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('')}</nav>
+  <div class="rt"><span>${S.year} · ${S.cur<S.cal.length?'R'+(S.cur+1)+'/'+S.cal.length:'시즌 종료'}</span><span class="bud">예산 <b>${S.budget}</b></span>${live?'<span class="live">LIVE</span>':''}<button class="gear" data-act="tab" data-v="settings" aria-label="설정" ${S.ui.tab==='settings'?'aria-current="page"':''}><svg viewBox="0 0 16 16" aria-hidden="true">${ICON.settings}</svg></button></div></div>`;
+ app.innerHTML=`<main id="main"></main><footer class="gfoot">F1 디렉터 · ${SPON_NOTE} 실제 팀·드라이버 이름 역시 시뮬레이션 설정용입니다.</footer>`;
  const m=$('#main');
  if(S.over&&!['records','insights','commits','settings'].includes(S.ui.tab)){m.innerHTML=overHTML();return}
  ({overview:viewOverview,race:viewRace,commits:viewCommits,pulls:viewPulls,mgmt:viewMgmt,sponsors:viewSponsors,contracts:viewContracts,insights:viewInsights,records:viewRecords,settings:viewSettings}[S.ui.tab]||viewOverview)(m);
@@ -1261,10 +1409,10 @@ function setupHTML(){
  const rank=RIVALS.filter(r=>r.perf>perf).length+1;
  const taken=new Set(RIVALS.flatMap(r=>r.dr.map(x=>x[2])));
  const al=(k,label,val,max,note)=>`<div class="a"><div><b style="font-family:var(--f-disp)">${label}</b><div class="muted" style="font-size:12px">${note}</div></div><div class="bar"><i style="width:${d.alloc[k]/max*100}%"></i></div><div class="step"><button data-act="alloc" data-k="${k}" data-d="-1" aria-label="${label} 줄이기">−</button><span class="num" style="min-width:20px;text-align:center">${d.alloc[k]}</span><button data-act="alloc" data-k="${k}" data-d="1" aria-label="${label} 늘리기">+</button></div></div>`;
- return `<div class="setup"><div style="padding-top:28px"><div class="lbl">새 저장소 만들기</div><h2>레이스 팀 창단</h2><p class="muted">팀이 저장소가 되고, 그랑프리 결과는 커밋으로, 개발 업그레이드는 풀 리퀘스트로 쌓입니다. 2027 시즌 그리드에 12번째 팀으로 합류합니다.</p></div>
+ return `<div class="setup"><div style="padding-top:28px"><div class="lbl">새 팀 창단</div><h2>레이스 팀 창단</h2><p class="muted">신생 팀의 감독이 되어 차량 개발, 드라이버, 재정, 레이스 전략을 직접 결정합니다. 2027 시즌 그리드에 12번째 팀으로 합류합니다.</p></div>
  <div class="two"><div class="field"><label class="lbl" for="f-owner">Owner · 디렉터</label><input type="text" id="f-owner" value="${esc(d.owner)}"></div>
  <div class="field"><label class="lbl" for="f-name">팀 이름</label><input type="text" id="f-name" value="${esc(d.name)}"></div></div>
- <div class="muted" style="font-size:12px;margin-top:6px">저장소 주소: <span class="mono">${esc(d.owner||'director')}/${esc(slug(d.name))}</span></div>
+ 
  <div class="field"><label class="lbl" for="f-desc">설명</label><input type="text" id="f-desc" value="${esc(d.desc)}"></div>
  <div class="field"><span class="lbl">팀 컬러</span><div class="swatches">${SWATCH.map(c=>`<button class="sw" style="background:${c}" data-act="swatch" data-v="${c}" aria-pressed="${c===d.color}" aria-label="컬러 ${c}"></button>`).join('')}<input type="color" id="f-color" value="${d.color}" aria-label="직접 고르기" style="width:38px;height:30px;background:none;border:0;padding:0"></div></div>
  <div class="field"><span class="lbl">리버리</span><div class="lvsetup">${liverySVG({empty:true,c1:d.color,liv:{c2:d.c2||'#0f1115',pat:d.pat||'sweep'},pre:'ls'})}${lvEditHTML({c2:d.c2||'#0f1115',pat:d.pat||'sweep'},'ls-')}</div></div>
@@ -1292,7 +1440,7 @@ function setupHTML(){
  </div>`}).join('')}</div></div>
  <div class="field"><span class="lbl">시즌 길이</span><div class="seg">${[6,12,24].map(n=>`<button data-act="len" data-v="${n}" aria-pressed="${d.len===n}">${n}라운드</button>`).join('')}</div></div>
  <div class="preview"><div><span class="lbl">예상 차량 성능</span><b class="num">${perf.toFixed(1)}</b></div><div><span class="lbl">12팀 중 예상</span><b>${rank}위권</b></div><div><span class="lbl">신뢰성</span><b class="num">${sp.rel}</b></div><div><span class="lbl">시작 개발 예산</span><b class="num">10</b></div></div>
- <div style="margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary big" data-act="create" ${left<0||d.drivers[0].num==d.drivers[1].num?'disabled':''}>팀 저장소 만들기</button>${left<0?'<span class="warn">포인트를 '+(-left)+'점 초과했습니다. 배분을 줄이거나 계약 비용이 낮은 드라이버를 골라 주세요.</span>':''}</div>
+ <div style="margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary big" data-act="create" ${left<0||d.drivers[0].num==d.drivers[1].num?'disabled':''}>팀 창단하기</button>${left<0?'<span class="warn">포인트를 '+(-left)+'점 초과했습니다. 배분을 줄이거나 계약 비용이 낮은 드라이버를 골라 주세요.</span>':''}</div>
  <p class="muted" style="font-size:12px;margin-top:14px">진행 상황은 이 브라우저에 저장됩니다. 설정 탭에서 세이브 코드를 복사해 다른 기기로 옮길 수 있습니다.</p></div>`;
 }
 
@@ -1473,11 +1621,11 @@ function viewOverview(m){
  const statN={aero:'다운포스',power:'출력',rel:'신뢰성',crew:'정지 시간',tyre:'타이어 마모',energy:'배터리 회복'};
  const part=u=>{const lv=lvl(u.id),done=lv>=u.max,isP=pend.has(u.id),uc=upgCost(u),pj=projOf(u.id),ci=(S.ci||[]).find(x=>x.id===u.id),can=!done&&!pj&&S.budget>=uc&&slotsLeft()>0&&(S.atr||0)>=atrCost(u);
   const lm=S.merged.filter(x=>x.id===u.id&&x.year===S.year).slice(-1)[0];
-  const stt=done?['done','개발 완료']:isP?['pend','장착 대기 · 다음 결승']:ci?['lock','CI 실패 · 결정 필요']:pj?['pend',`설계 중 · ${pj.need-pj.left}/${pj.need}R`]:can?['can','개발 가능 · '+uc]:!slotsLeft()?['lock','설계 부서 가동 중']:(S.atr||0)<atrCost(u)?['lock','풍동 시간 부족']:['lock','예산 '+uc+' 필요'];
+  const stt=done?['done','개발 완료']:isP?['pend','장착 대기 · 다음 결승']:ci?['lock','상관성 실패 · 결정 필요']:pj?['pend',`설계 중 · ${pj.need-pj.left}/${pj.need}R`]:can?['can','개발 가능 · '+uc]:!slotsLeft()?['lock','설계 부서 가동 중']:(S.atr||0)<atrCost(u)?['lock','풍동 시간 부족']:['lock','예산 '+uc+' 필요'];
   return `<button class="part-c ${hl===u.id?'hl':''}" data-act="tab" data-v="pulls" data-part="${u.id}"><span class="pi">${'<svg viewBox="0 0 16 16" aria-hidden="true">'+PART_IC[u.id]+'</svg>'}</span>
    <span class="pn"><b>${esc(UPGX[u.id].where.split(' (')[0])}</b><small class="muted">${statN[u.id]} <span class="num" style="color:var(--fg)">${valTxt[u.id]}</span></small></span>
    <span class="pips">${Array.from({length:u.max},(_,i)=>`<i class="${i<lv?'on':i===lv&&!done?'nx':''}"></i>`).join('')}</span>
-   <span class="pst" data-s="${stt[0]}">${stt[1]}</span><small class="muted pl">${lm?`Lv.${lv}/${u.max} · ${lm.year} R${lm.round} 병합`:`Lv.0/${u.max} · ${S.year} 신차 기본 사양`}</small></button>`};
+   <span class="pst" data-s="${stt[0]}">${stt[1]}</span><small class="muted pl">${lm?`Lv.${lv}/${u.max} · ${lm.year} R${lm.round} 투입`:`Lv.0/${u.max} · ${S.year} 신차 기본 사양`}</small></button>`};
  const heatRow=(id,label)=>`<div class="r" style="--n:${S.cal.length}"><span class="lbl">${label}</span>${S.cal.map((tid,i)=>{const r=S.results[i];if(!r)return `<i data-l="x" title="R${i+1} ${TR(tid).n}"></i>`;const e=r.cls.find(e=>e.id===id);const p=e?e.pts:0;const l=p===0?0:p<5?1:p<11?2:p<19?3:4;return `<i data-l="${l}" title="R${i+1} ${TR(tid).n}: ${e.st==='run'?'P'+e.pos:e.st==='dsq'?'실격':'리타이어'} · ${p}점"></i>`}).join('')}</div>`;
  const lead=Math.max(1,st.tm[0].pts);
  const tmRows=st.tm.map((x,i)=>{const t=teamById(x.id);return `<div class="sr ${t.user?'me':''}"><span class="num p">${i+1}</span><span class="stripe" style="background:${t.color}"></span><span class="tn">${esc(t.user?teamDisp():t.name)}</span><span class="sbar"><i style="width:${x.pts/lead*100}%;background:${t.color}"></i></span><span class="num pt">${x.pts}</span></div>`}).join('');
@@ -1486,16 +1634,16 @@ function viewOverview(m){
  const recent=S.results.slice(-5).reverse().map(r=>{const tr=TR(r.track);const mine=r.cls.filter(e=>S.drivers[e.id].team==='usr');const tp=mine.reduce((s,e)=>s+e.pts,0);
   return `<div class="fr"><span class="fr-r num">R${r.round}</span><span class="fr-t">${FLAG[tr.id]||''} ${esc(tr.n)}</span><span class="fr-c">${mine.map(e=>rchip(e,S.drivers[e.id])).join('')}</span><b class="num fr-p">+${tp}</b></div>`}).join('');
  const actIc={race:'race',merge:'pulls',sponsor:'sponsors',init:'overview'};
- const acts=S.commits.slice(0,5).map(c=>`<li><span class="ai" data-k="${c.kind}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[actIc[c.kind]||'commits']}</svg></span><span>${esc(c.msg)}</span></li>`).join('');
+ const acts=S.commits.slice(0,5).map(c=>`<li><span class="ai" data-k="${c.kind}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[actIc[c.kind]||'commits']}</svg></span><span>${esc(legacyMsg(c.msg))}</span></li>`).join('');
  const gapAhead=ahead?`${esc(teamById(ahead.id).name)}와 ${ahead.pts-me.pts}점 차`:S.results.length?'선두':'개막 전';
  const kpi=(l,v,sub,bar)=>`<div class="pk"><span class="lbl">${l}</span><b>${v}</b>${bar||''}<small class="muted">${sub}</small></div>`;
  const moodCol=S.mood>=60?'var(--good)':S.mood>=45?'var(--warn)':'var(--bad)';
  m.innerHTML=`<div class="pdk">
- <section class="pdk-hero"><div class="ph-l"><div class="lbl">PADDOCK · season-${S.year}</div><h2>${esc(teamDisp())}</h2><p class="muted">${esc(ut.desc)}</p>
+ <section class="pdk-hero"><div class="ph-l"><div class="lbl">팀 본부 · ${S.year} 시즌</div><h2>${esc(teamDisp())}</h2><p class="muted">${esc(ut.desc)}</p>
    <div class="ph-chips"><span class="pill">${esc(PU[ut.pu].n)}</span>${dr.map(x=>`<span class="pill">#${x.num} ${esc(x.name)}</span>`).join('')}${S.seasons.length?`<span class="pill">${S.seasons.length}번째 시즌 완주</span>`:''}</div>
    ${sponStripHTML()}</div>
   <div class="ph-r">${nextTr?`<div class="rd">ROUND ${S.cur+1} / ${S.cal.length}</div><h3>${FLAG[nextTr.id]||''} ${esc(nextTr.n)} 그랑프리</h3><div class="muted">${esc(nextTr.p)} · ${nextTr.laps}랩 · 비 ${Math.round(nextTr.rain*100)}%${nextTr.st?' · 스트리트':''}</div>
-   <button class="btn red big" data-act="${S.wk?'tab':'weekend'}" data-v="race">${S.wk?'주말 이어가기':'주말 시작'}</button>`:`<div class="rd">SEASON ${S.year}</div><h3>시즌 종료</h3><button class="btn red big" data-act="tab" data-v="race">릴리스 보기</button>`}</div></section>
+   <button class="btn red big" data-act="${S.wk?'tab':'weekend'}" data-v="race">${S.wk?'주말 이어가기':'주말 시작'}</button>`:`<div class="rd">SEASON ${S.year}</div><h3>시즌 종료</h3><button class="btn red big" data-act="tab" data-v="race">시즌 결산 보기</button>`}</div></section>
  <section class="pks">
   ${kpi('컨스트럭터','P'+tpos,gapAhead)}
   ${kpi('시즌 포인트',me.pts,`우승 ${wins} · 포디움 ${pods}`)}
@@ -1515,6 +1663,7 @@ function viewOverview(m){
    <div class="body pdev"><div class="carw">${carSVG(hl)}<small class="muted" style="text-align:center">진할수록 개발이 많이 된 부품<br>카드에 마우스를 올리면 위치 표시</small></div>
    <div class="parts">${UPG.map(part).join('')}</div></div>
    ${(S.pending||[]).length?`<div class="pend"><span class="lbl">장착 대기</span>${S.pending.map(p=>`<span class="pill">${esc(p.t)} v${p.lv}</span>`).join('')}<span class="muted" style="font-size:12px">다음 결승부터 차에 들어갑니다</span></div>`:''}</section>
+  ${profileHTML()}
   <section class="card"><header>최근 그랑프리<span class="sp"></span><button class="btn sm" data-act="tab" data-v="commits">전체 기록</button></header>${recent?`<div class="frl">${recent}</div>`:'<div class="body muted">첫 그랑프리를 마치면 결과가 여기에 쌓입니다.</div>'}
    <div class="body"><div class="lbl" style="margin-bottom:8px">라운드별 포인트</div><div class="heat">${dr.map(x=>heatRow(x.id,x.code)).join('')}</div></div></section>
  </div>
@@ -1527,8 +1676,8 @@ function viewOverview(m){
    :`<p class="muted" style="margin:0 0 10px;font-size:13px">차에 아직 로고가 없습니다. 스폰서와 계약하면 리버리와 중계 화면에 브랜드가 올라가고 레이스마다 예산이 들어옵니다.</p>${P.offers.slice(0,3).map(o=>`<div class="spl-r">${sponLogo(spById(o.sid))}<small class="muted">${TIER[o.tier].n} · +${o.bonus} 계약금</small></div>`).join('')}`}
   </div></section>
   <section class="card"><header>패독 개발 소식<span class="sp"></span><small class="muted">${S.year}</small></header><div class="body">${(S.rnews||[]).filter(n=>n.y===S.year).length?`<ul class="rnl">${S.rnews.filter(n=>n.y===S.year).slice(0,6).map(n=>{const t=teamById(n.t);return `<li><span class="num muted">R${n.r}</span><span class="stripe" style="background:${t.color}"></span><span><b>${esc(t.name)}</b> <span class="muted">${esc(n.part)}</span></span><span class="num up">+${n.sz.toFixed(1)}</span></li>`}).join('')}</ul>`:'<p class="muted" style="margin:0;font-size:13px">라이벌 팀이 업그레이드를 가져오면 여기에 표시됩니다.</p>'}</div></section>
-  <section class="card"><header>최근 활동<span class="sp"></span><button class="btn sm" data-act="tab" data-v="commits">커밋</button></header><ul class="acts">${acts}</ul></section>
-  <section class="card"><header>릴리스 <span class="sp"></span>${S.seasons.length}</header><div class="body">${S.seasons.length?S.seasons.slice().reverse().map(s=>`<div style="font-size:13px"><b>v${s.year}.0</b> <span class="muted">· 컨스트럭터 P${s.pos} · ${s.pts}점</span></div>`).join(''):'<p class="muted" style="margin:0;font-size:13px">시즌을 마치면 릴리스가 생성됩니다.</p>'}</div></section>
+  <section class="card"><header>최근 활동<span class="sp"></span><button class="btn sm" data-act="tab" data-v="commits">타임라인</button></header><ul class="acts">${acts}</ul></section>
+  <section class="card"><header>시즌 기록 <span class="sp"></span>${S.seasons.length}</header><div class="body">${S.seasons.length?S.seasons.slice().reverse().map(s=>`<div style="font-size:13px"><b>${s.year} 시즌</b> <span class="muted">· 컨스트럭터 P${s.pos} · ${s.pts}점</span></div>`).join(''):'<p class="muted" style="margin:0;font-size:13px">시즌을 마치면 시즌 기록이 쌓입니다.</p>'}</div></section>
  </aside></div></div>`;
 }
 
@@ -2110,7 +2259,7 @@ function qUpdate(){const qx=S.wk&&S.wk.qx;if(!qx||!$('#qtower'))return;const len
  const pb=$('#qplay');pb.textContent=qTimer?'일시정지':qx.st==='end'?'종료':'재생';pb.dataset.act=qTimer?'qpause':'qplay';pb.disabled=qx.st!=='live';
  const rk=qRank();const b0=qx.best[rk[0]];
  $('#qtower').innerHTML=rk.map((id,i)=>{const d=S.drivers[id],t=teamById(d.team);const bt=qx.best[id];const st=qStatus(id);const fl=qx.imp[id]!=null&&qx.clock-qx.imp[id]<.6;const drop=qx.n<3&&i>=adv;
-  return `<div class="qr ${t.user?'me':''} ${drop?'drop':''} ${i===adv-1&&qx.n<3?'cut':''} ${fl?'flash':''}"><span class="p num">${i+1}</span><i class="st" style="background:${t.color}"></i><span class="d"><b>${d.code}</b><small>${esc(t.name)}</small></span><span class="tm num">${bt!=null?fmtLap(bt):'—'}</span><span class="gp num">${bt!=null&&i?'+'+(bt-b0).toFixed(3):''}</span><span class="qs ${st}">${{PIT:'PIT',OUT:'OUT',FLY:'FLYING',IN:'IN',STOP:'STOP'}[st]}</span></div>`}).join('');
+  return `<div class="qr ${t.user?'me':''} ${drop?'drop':''} ${i===adv-1&&qx.n<3?'cut':''} ${fl?'flash':''}"><span class="p num">${i+1}</span><i class="st" style="background:${t.color}"></i><span class="d"><b>${d.code}</b><small>${esc(t.name)}</small></span><span class="tm num ${bt!=null&&i===0?'lt-p':fl?'lt-g':''}">${bt!=null?fmtLap(bt):'—'}</span><span class="gp num">${bt!=null&&i?'+'+(bt-b0).toFixed(3):''}</span><span class="qs ${st}">${{PIT:'PIT',OUT:'OUT',FLY:'FLYING',IN:'IN',STOP:'STOP'}[st]}</span></div>`}).join('');
  const bar=$('#qbar');if(qx.st==='dec'){bar.innerHTML=qDecHTML()}else if(qx.st==='end'){bar.innerHTML=`<div class="pausebar"><b>Q${qx.n} 종료</b><span>${qx.n<3?userDrivers().map(d=>`${d.code} ${qx.next&&qx.next.includes(d.id)?'진출':qx.alive.includes(d.id)?'탈락':'—'}`).join(' · '):'예선 종료 · 폴 '+S.drivers[qx.final[0]].name}</span><button class="btn red" data-act="qnext">${qx.n<3?'Q'+(qx.n+1)+' 계획으로':'결승 그리드로'}</button></div>`}else bar.innerHTML='';
  $('#qfeed').innerHTML=qx.feed.filter(e=>e.n===qx.n).slice(0,40).map(x=>`<li class="${x.k}"><span class="l">${qClock(len-x.c)}</span><span class="t" data-who="${esc(x.w||'')}">${esc(x.x)}</span></li>`).join('')}
 function qMapFrame(){const path=$('#tpath');const qx=S&&S.wk&&S.wk.qx;if(!path||!qx||S.wk.phase!=='quali'||qx.st==='plan'){qRAF=0;return}
@@ -2390,8 +2539,8 @@ function stepLap(){
  const prevT=new Map(run.map(c=>[c.id,c.T]));
  const prevPos=new Map(run.map((c,i)=>[c.id,i+1]));
  const f=R.flag&&R.flag.type;
- if(f==='SC'){const lt=tr.base*1.4;run.forEach(c=>{c.T+=lt;c.last=lt;c.wear+=wearPerLap(c,tr)*.3;c.age++;c.bat=Math.min(4,c.bat+1)});for(let i=1;i<run.length;i++){const g=run[i].T-run[i-1].T;run[i].T=run[i-1].T+Math.max(.6,g*.3)}}
- else if(f==='VSC'){const lt=tr.base*1.3;run.forEach(c=>{c.T+=lt+gauss()*.04;c.last=lt;c.wear+=wearPerLap(c,tr)*.4;c.age++;c.bat=Math.min(4,c.bat+.8)})}
+ if(f==='SC'){const lt=tr.base*1.4;run.forEach(c=>{c.T+=lt;c.last=lt;secOf(c,R);c.wear+=wearPerLap(c,tr)*.3;c.age++;c.bat=Math.min(4,c.bat+1)});for(let i=1;i<run.length;i++){const g=run[i].T-run[i-1].T;run[i].T=run[i-1].T+Math.max(.6,g*.3)}}
+ else if(f==='VSC'){const lt=tr.base*1.3;run.forEach(c=>{c.T+=lt+gauss()*.04;c.last=lt;secOf(c,R);c.wear+=wearPerLap(c,tr)*.4;c.age++;c.bat=Math.min(4,c.bat+.8)})}
  else{
   const mult=(R.standing||L===1)?1.6:R.restart?1.4:1;
   run.forEach((c,ix)=>{let t=lapTime(c,R,tr)+(R.standing?5:0);c._da=0;const ah=run[ix-1];
@@ -2416,7 +2565,7 @@ function stepLap(){
     else b._n=a._n+.2+rnd()*.3;
    }
   }
-  run.forEach(c=>{c.last=c._n-c.T;c.T=c._n;if(c._raw<c.best)c.best=c._raw;delete c._n;delete c._raw;c.wear+=wearPerLap(c,tr)*(c._da?1.08:1);c.age++;
+  run.forEach(c=>{c.last=c._n-c.T;c.T=c._n;if(c._raw<c.best)c.best=c._raw;secOf(c,R);delete c._n;delete c._raw;c.wear+=wearPerLap(c,tr)*(c._da?1.08:1);c.age++;
    c.bat=Math.min(4,c.bat+.5*c.batR*(c.mode==='save'?1.5:c.mode==='push'?.8:1))});
   R.restart=false;R.standing=false;
   {const o=run.slice().sort((a,b)=>a.T-b.T);o.forEach((c,i)=>{const a=o[i-1];c.stuck=a&&c.T-a.T<1?(c.stuck||0)+1:0})}
@@ -2469,6 +2618,7 @@ function stepLap(){
  const order=R.cars.filter(c=>c.st==='run').sort((a,b)=>a.T-b.T);
  R.prevPos=Object.fromEntries([...prevPos]);
  R.cars.forEach(c=>{const i=order.indexOf(c);c.hist.push(i>=0?i+1:null)});
+ try{snsTick(R)}catch(e){console.error(e)}
  buildWarp();
  if(L>=R.laps){finishRace();return}
  if(L%4===0)save();
@@ -2513,7 +2663,7 @@ function finishRace(){
  const cls=[...fin,...outs,...dsq].map((c,i)=>{const pos=i+1;const pts=c.st==='run'&&i<10?PTS[i]:0;
   let gap='';if(c.st==='run'){if(i===0){gap=fmtLap(c.T)}else{const g=c.T-lead.T;const lp=tr.base*1.02;gap=g>lp?'+'+Math.floor(g/lp)+' LAP':'+'+g.toFixed(3)}}else gap=c.st==='dsq'?'DSQ':'DNF';
   return{id:c.id,pos,grid:c.grid,pts,st:c.st,gap,pen:(c.penS||0)+(c.penE||0),stops:c.stops,strat:c.stints.map(s=>s.c+(s.from?'('+s.from+')':'')).join(' → '),best:c.best,reason:c.reason}});
- log('rc',`체커기 · ${S.drivers[lead.id].name} 우승`);
+ log('rc',`체커기 · ${S.drivers[lead.id].name} 우승`);try{snsFinish(R,cls)}catch(e){console.error(e)}
  if(!lead.user)opp(lead,'win',{},1);
  cls.forEach(e=>{const c=R.cars.find(x=>x.id===e.id);if(!c.user||e.st!=='run')return;const p=e.pos;R.lap=R.laps;c.radAt=null;dr(c,p===1?'win':p<=3?'pod':p<=10?'pts':'nopts',{p},1)});
  const ut=userTeam();const mine=cls.filter(e=>S.drivers[e.id].team==='usr');const tp=mine.reduce((s,e)=>s+e.pts,0);
@@ -2545,8 +2695,8 @@ function buildBreak(B0,RR,tp,tps){const M=S.mg,ut=userTeam();const nc=S.commits.
  /* 1. 팩토리 */
  const dev=[];
  nc.filter(c=>c.kind==='merge').forEach(c=>{const no=+((c.msg.match(/#(\d+)/)||[])[1]);
-  if(c.tag==='CI FAILED'){const x=(S.ci||[]).find(z=>z.no===no);const u=UPG.find(z=>z.id===c.upg);
-   dev.push({k:'bad',ic:'✕',pd:'풍동·트랙 상관성 검증 중',t:`#${no} ${u?u.t:'업그레이드'} · CI 실패`,d:`풍동과 트랙 데이터가 맞지 않음${x?` · 장착 시 효과 ${Math.round(x.m*100)}%`:''} → 업그레이드 탭에서 되돌리기/수정 결정`})}
+  if((c.tag==='CI FAILED'||c.tag==='상관성 실패')){const x=(S.ci||[]).find(z=>z.no===no);const u=UPG.find(z=>z.id===c.upg);
+   dev.push({k:'bad',ic:'✕',pd:'풍동·트랙 상관성 검증 중',t:`#${no} ${u?u.t:'업그레이드'} · 상관성 실패`,d:`풍동과 트랙 데이터가 맞지 않음${x?` · 장착 시 효과 ${Math.round(x.m*100)}%`:''} → 업그레이드 탭에서 되돌리기/수정 결정`})}
   else if(/^Merge/.test(c.msg)){const x=S.merged.find(z=>z.no===no&&z.year===S.year);if(!x)return;const exp=RISK[x.rk]?RISK[x.rk].mu:1;const pct=Math.round(x.m/exp*100);
    const v=x.m>=exp*1.15?'기대 이상':x.m>=exp*.85?'기대 수준':x.m>0?'기대 이하':'역효과';const note=DEVNOTE[x.id]?DEVNOTE[x.id][x.no%DEVNOTE[x.id].length]:'';
    dev.push({k:pct>=85?'good':x.m>0?'warn':'bad',ic:pct>=85?'✓':'!',pd:'다이노·풍동 최종 검증 중',t:`#${no} ${x.t} v${x.lv} · ${pct>=115?'대성공':pct>=85?'장착 성공':x.m>0?'장착 · 효과 미흡':'장착 · 역효과'}`,d:`${v} (기대 대비 ${pct}%)${note?' · '+note:''}`})}});
@@ -2775,7 +2925,7 @@ function raceReact(r,R){moodOf();const tn=userTeam().name;
  const nk=shuffle(NICKS);const C=[];const up=n=>Math.round((20+rnd()*300)*tm*n);
  const good=['onetwo','win','dpod','pod'].includes(tier);
  C.push({u:nk[0],t:good?'오늘 피트월 판단 진짜 미쳤음. 피트 타이밍 한 랩만 늦었어도 결과 달랐다':tier==='pts'?'포인트 챙긴 거 자체는 칭찬. 근데 페이스는 냉정하게 보자':'솔직히 오늘은 전략보다 차가 문제였다고 봄',v:up(1.5),re:[{u:nk[1],t:good?'ㄹㅇ 언더컷 각 본 거 소름':'ㄴㄴ 첫 스틴트 너무 길었음'},{u:nk[2],t:good?'크루 스톱 타임도 한몫함':'둘 다 맞는 말 같은데'}]});
- C.push({u:nk[3],t:dnf.length?`리타이어 원인 공식 발표 나오면 공유 부탁. 신뢰성 투자 필요해 보임`:`#${A.d.num} 레이스 크래프트 많이 늘었다. 방어 라인 깔끔`,v:up(1),re:[{u:nk[4],t:dnf.length?'업그레이드 PR 신뢰성 쪽에 머지했으면…':'더티 에어 속에서 타이어 관리도 잘함'}]});
+ C.push({u:nk[3],t:dnf.length?`리타이어 원인 공식 발표 나오면 공유 부탁. 신뢰성 투자 필요해 보임`:`#${A.d.num} 레이스 크래프트 많이 늘었다. 방어 라인 깔끔`,v:up(1),re:[{u:nk[4],t:dnf.length?'업그레이드를 신뢰성 쪽에 넣었으면…':'더티 에어 속에서 타이어 관리도 잘함'}]});
  C.push({u:nk[5],t:`컨스트럭터 순위 계산해본 사람? 이 페이스면 시즌 몇 위까지 가능?`,v:up(.7),re:[{u:nk[6],t:'남은 라운드 평균 '+Math.max(3,tp)+'점이면 꽤 올라감'}]});
  C.push({u:nk[7],t:good?'중계진도 텐션 터졌던데 ㅋㅋ 캐스터 목소리 갈라짐':'중계 해설도 전략 의문 표하던데',v:up(.6),re:[]});
  if(winner&&winner.team!=='usr')C.push({u:nk[8],t:`${winner.name} 페이스는 인정해야 함. 그래도 격차는 줄었다`,v:up(.5),re:[]});
@@ -2915,7 +3065,7 @@ function devPanelHTML(){const ut=userTeam(),{cur,base,perf,perf0}=devStats();con
    ${bar('배터리 회복',cur.energy*20,0,0,40,x=>Math.round(x)+'%','energy')}
   </div></div></div>`}
 function mergeReportHTML(){const m=S.lastMerge;if(!m)return '';const u=UPGX[m.id];
- return `<div class="card mrep"><header>개발 완료 리포트 · PR #${m.no}<span class="sp"></span><span class="pill">다음 결승부터 장착</span></header><div class="body">
+ return `<div class="card mrep"><header>개발 완료 리포트 · #${m.no}<span class="sp"></span><span class="pill">다음 결승부터 장착</span></header><div class="body">
   <div class="mt"><b>${esc(m.t)} v${m.lv}</b><span class="muted">${esc(u.where)}</span>${m.verdict?`<span class="pill" style="border-color:${m.m>=m.exp*.85?'var(--good)':'var(--warn)'}">${esc(m.verdict)} · 기대 대비 ${Math.round(m.m/m.exp*100)}%</span>`:''}</div>
   <div class="mrow"><div><span class="lbl">${esc(u.stat)}</span><div class="num"><s>${m.b}</s> → <b>${m.a}</b></div></div>
   ${m.dp>0?`<div><span class="lbl">차량 성능</span><div class="num"><s>${m.p0.toFixed(1)}</s> → <b>${m.p1.toFixed(1)}</b></div></div><div><span class="lbl">랩타임</span><div class="num"><b>−${(m.dp*.06).toFixed(3)}초</b>/랩 · 레이스 약 −${(m.dp*.06*m.laps).toFixed(1)}초</div></div><div><span class="lbl">차량 순위</span><div class="num">P${m.r0} → <b>P${m.r1}</b></div></div>`:`<div><span class="lbl">효과</span><div>${esc(m.fx)}</div></div>`}</div>
@@ -3086,8 +3236,8 @@ function viewRace(m){
  if(wk.phase==='sdone'){m.innerHTML=head+sprintResHTML();return}
  if(wk.phase==='quali'){qualiView(m,head);return}
  if(wk.phase==='qres'||wk.phase==='grid'){m.innerHTML=head+gridHTML()+'<div style="margin-top:16px">'+puPanelHTML('pf')+'</div>';return}
- if(wk.phase==='race'||wk.phase==='sprint'){m.innerHTML=head+raceShellHTML();buildRace();updateRace();return}
- if(wk.phase==='done'){m.innerHTML=head+resultHTML();return}
+ if(wk.phase==='race'||wk.phase==='sprint'){m.innerHTML='<div class="rhud">'+head+raceShellHTML()+'</div>';buildRace();updateRace();return}
+ if(wk.phase==='done'){m.innerHTML=head+resultHTML()+snsRecapHTML();return}
 }
 function qualiPlanHTML(){
  const wk=S.wk,tr=TR(wk.track);const ud=userDrivers();const pv=qualiPreview();const n=S.teams.flatMap(t=>t.drivers).length;
@@ -3122,7 +3272,93 @@ function gridHTML(){
   <div class="muted" style="font-size:12px">건조 레이스는 두 컴파운드 사용 의무. 인터·웨트를 쓰면 면제. 레이스 중 계획 랩이 오면 엔지니어가 박스를 준비합니다(취소 시 2랩 연장).</div>
   <button class="btn red big" data-act="start">결승 출발</button></div></div></div>`;
 }
+
+/* ============ 섹터 타이밍 (보라=전체 최고 · 초록=개인 최고 · 노랑=그 외) ============ */
+function secOf(c,R){const t=c.last;if(!isFinite(t)||t<=0)return;
+ const W=R.secW||(R.secW=[+(.3+rnd()*.04).toFixed(3),+(.33+rnd()*.05).toFixed(3)]);const w=[W[0],W[1],1-W[0]-W[1]];
+ const n=w.map(()=>gauss()*.07),mn=(n[0]+n[1]+n[2])/3;const sx=w.map((x,i)=>+(t*x+n[i]-mn).toFixed(3));
+ c.ls=sx;c.pbS=c.pbS||[1e9,1e9,1e9];R.bS=R.bS||[1e9,1e9,1e9];
+ c.lsc=sx.map((v,i)=>{let k='y';if(v<c.pbS[i]){c.pbS[i]=v;k='g'}if(v<R.bS[i]){R.bS[i]=v;k='p'}return k});
+ c.pbL=c.pbL||1e9;R.bL=R.bL||1e9;let k='y';if(t<c.pbL){c.pbL=t;k='g'}if(t<R.bL){R.bL=t;k='p';R.flp={id:c.id,lap:R.lap,t}}c.lc=k}
+function secsHTML(c){if(!c.ls)return ['S1','S2','S3'].map(n=>`<div><small>${n}</small><b>—</b></div>`).join('')+'<div><small>LAP</small><b>—</b></div>';
+ return c.ls.map((v,k)=>`<div class="${c.lsc[k]}"><small>S${k+1}</small><b>${v.toFixed(3)}</b></div>`).join('')+`<div class="${c.lc||''}"><small>LAP</small><b>${fmtLap(c.last)}</b></div>`}
+
+/* ============ 라이브 SNS ============ */
+function snsL(R){R.sns=R.sns||[];R.trend=R.trend||{};R.buzz=R.buzz||[];R.snsSt=R.snsSt||{};return R}
+function snsAcc(team){if(team&&team!=='usr'&&TFAN[team])return TFAN[team];return pick(HANDLES)}
+function snsAdd(R,o){snsL(R);const pop=o.team&&o.team!=='usr'?({mcl:1.6,fer:1.8,rbr:1.5,mer:1.3}[o.team]||.8):1;const fk=.6+(S.fans||50)/100;
+ const base=Math.round((260+rnd()*700)*(o.w||1)*pop*fk);
+ R.sns.unshift({l0:R.lap,h:o.acc||snsAcc(o.team),t:o.t,k:o.k||'talk',team:o.team||null,lk:base,v:Math.round(base*(1.4+rnd()*2.2)),rt:Math.round(base*.12),c:Math.round(base*.07)});
+ if(R.sns.length>36)R.sns.length=36;
+ (o.tags||[]).forEach(g=>{R.trend[g]=(R.trend[g]||0)+Math.round(base*(1+rnd()*.8))});
+ R._bz=(R._bz||0)+(o.w||1)}
+const SNSP={
+ sc:['세이프티카!!! 전략판 다 뒤집힌다','SC 나왔다 지금 박스 안 하면 바보 아님?','세이프티카 타이밍 미쳤다 누군가는 오늘 로또 맞음','아 간격 다 날아갔네… 선두 팀 울고 있다'],
+ vsc:['VSC~ 싸게 피트 들어갈 사람 손','버추얼 세이프티카. 피트월 계산기 두드리는 소리 들린다','VSC 몇 랩 가냐가 관건이다'],
+ red:['레드 플래그 ㄷㄷ 무슨 일이야','빨간 깃발!! 공짜 타이어 교체 들어갑니다','레드 플래그… 다들 무사하길'],
+ rain:['비 온다 ☔ 이제부터 진짜 레이스','하늘 봐라 ㅋㅋ 인터 준비해라','빗방울 떨어지는 순간 전략팀 심박수 200'],
+ gain2:['{c} 한 랩에 {n}대 ㄷㄷ 오늘 날았다','{c} 미쳤다 미쳤어 순식간에 P{p}','방금 {c} 추월 쇼 봤냐 🔥🔥','{t} 오늘 차 왜 이렇게 빨라 P{p}!!'],
+ gain1:['{c} {v} 잡았다! P{p}','{c} 브레이킹 존 레이트 브레이킹 깔끔 👏','{v} 상대로 {c} 아웃사이드 추월 ㄷㄷ','P{p} 올라왔다 가자 {c}'],
+ lose2:['아 {c} 왜 밀려… 한 랩에 {n}대','{c} 타이어 다 됐다 박스 해라 제발','P{p}까지 떨어졌네 {t} 뭐 하냐','{c} 지금 완전 무방비 상태'],
+ lose1:['{c} {v}한테 먹혔다…','아쉽다 {c} 방어 실패','{v} 너무 빠르다 {c} 못 버팀'],
+ pitf:['{s}초?? {t} 크루 실화냐 ⏱️','{t} 피트 크루 오늘 F1 최고 수준 {s}초','휠건 소리 들었냐 {s}초 컷'],
+ pits:['{s}초… 휠건 무슨 일이야ㅋㅋㅋ','{t} 피트 스톱 {s}초 이거 순위 날아간다','크루 긴장했나 {s}초 걸렸네'],
+ pitn:['{c} 박스! 언더컷 각 보는 듯','{c} 들어갔다 {ty}로 갈아탐','{c} 피트인. 나와서 누구 앞에 서냐가 관건'],
+ pen:['페널티 {n}초?? 스튜어드 장난하냐','{c} 페널티… 이건 좀 억울한데','스튜어드 오늘 왜 이렇게 빡빡함 {c} +{n}초'],
+ outU:['아…… {c} 리타이어. 말이 안 나온다','{c} 차 세웠다… {t} 오늘 끝났다 ㅠ','리타이어라니 {t} 신뢰성 제발','{c} 무전 들었냐… 목소리에 다 담겨있다'],
+ outR:['{c} 리타이어?! {t} 팬들 멘붕','{t} 오늘 운이 없네 {c} 차 세움','{c} 연기 나는데?? 끝났다'],
+ lead:['{c} 선두 탈환!!','새 리더 {c}! 판도 바뀐다','{c} P1 올라섰다 오늘 레이스 재밌어진다'],
+ fl:['보라색 섹터 봤냐 💜 {c} 패스티스트 랩','{c} 패스티스트 랩 {lt} 이 페이스 뭐냐','{c} 퍼플 퍼플 퍼플 💜💜'],
+ battle:['{a} vs {b} {g}초 차 계속 붙어있다 👀','{a}가 {b} 뒤에서 계속 노린다 DRS 없어도 간다','{b} 방어 진짜 끈질기다 {a} 언제 뚫냐'],
+ dom:['{c} 혼자 다른 레이스 중 ㅋㅋ {g}초 차','{t} 오늘도 독주… 지루하다는 말 나올 만','{c} 이 페이스면 그냥 끝났다'],
+ late:['마지막 5랩 심장 터질 것 같다','5랩 남았다 다들 숨 참아','이제 타이어 버티는 사람이 이긴다 5랩!'],
+ talk:['{tr} 노면 온도 꽤 높아 보이는데 타이어 관리 싸움이네','오늘 중계 화질 왜 이렇게 좋음','{t} 피트월 표정 잡아줘 카메라','직관 왔는데 사운드 미쳤다','이번 시즌 중위권 싸움이 제일 재밌다','{c} 무전 좀 더 틀어줘 FOM','타이어 데이터 보면 원스톱 각인데','{tr} 서킷 오버테이크 포인트 많지 않아서 예선이 반이다']};
+function snsF(t,v){return t.replace(/\{(\w+)\}/g,(m,k)=>v[k]!=null?v[k]:m)}
+function snsTick(R){snsL(R);const L=R.lap,tr=TR(S.wk.track),ut=userTeam(),st=R.snsSt;const TT=('#'+ut.name).replace(/\s+/g,'');const GP='#'+tr.n+'GP';
+ R.sns.forEach(p=>{const a=L-p.l0;if(a>0){const g=Math.round(p.v*Math.exp(-a/3.2)*(.22+rnd()*.18));p.lk+=g;p.rt+=Math.round(g*.12);p.c+=Math.round(g*.06);p.up=g>p.lk*.06}});
+ const run=R.cars.filter(c=>c.st==='run').sort((a,b)=>a.T-b.T);const pos=new Map(run.map((c,i)=>[c.id,i+1]));const D=c=>S.drivers[c.id],T=c=>teamById(c.team);
+ const f=R.red?'RED':(R.flag&&R.flag.type)||'G';
+ if(f!==st.f){if(f==='SC')snsAdd(R,{t:pick(SNSP.sc),k:'shock',w:2.6,tags:['#세이프티카','#박스박스',GP]});else if(f==='VSC')snsAdd(R,{t:pick(SNSP.vsc),k:'shock',w:1.6,tags:['#VSC',GP]});else if(f==='RED')snsAdd(R,{t:pick(SNSP.red),k:'shock',w:3.2,tags:['#레드플래그',GP]});st.f=f}
+ if(R.wet>.3&&!st.rain){st.rain=1;snsAdd(R,{t:pick(SNSP.rain),k:'shock',w:2.2,tags:['#비','#인터미디어트',GP]})}
+ st.out=st.out||{};R.cars.forEach(c=>{if(c.st!=='run'&&!st.out[c.id]){st.out[c.id]=1;const v={c:D(c).code,t:T(c).name};if(c.user)snsAdd(R,{t:snsF(pick(SNSP.outU),v),k:'mad',w:3,tags:['#'+v.c,TT]});else if(T(c).perf>=86||rnd()<.45)snsAdd(R,{t:snsF(pick(SNSP.outR),v),k:'shock',w:1.8,team:c.team,tags:['#'+v.c]})}});
+ const ld=run[0];if(ld&&!st.ld)st.ld=ld.id;if(ld&&st.ld!==ld.id&&L>1){if(st.cand!==ld.id){st.cand=ld.id;st.candL=L}else if(L-st.candL>=1){const pl=R.cars.find(x=>x.id===st.ld);const v={c:D(ld).code,o:pl?D(pl).code:''};const pitc=pl&&pl.st==='run'&&pl.lastStop&&L-pl.lastStop.lap<=3;snsAdd(R,{t:pitc?snsF(pick(['피트 사이클 끝나니 {c} 앞이네 {o} 언더컷 당했다','{c} 오버컷 성공!! {o} 제쳤다','전략 싸움은 {c} 승리. {o} 뒤로']),v):snsF(pick(SNSP.lead),v),k:ld.user?'hype':'shock',w:ld.user?3.4:2,team:ld.team,tags:['#'+v.c,GP]});st.ld=ld.id}}else if(ld)st.cand=null;
+ st.pos=st.pos||{};st.stp=st.stp||{};st.pen=st.pen||{};
+ run.filter(c=>c.user).forEach(c=>{const d=D(c),p=pos.get(c.id),pp=st.pos[c.id];const v={c:d.code,p,t:ut.name};
+  if(pp&&L>1&&!R.flag){const dd=pp-p,vic=run[p]?D(run[p]).code:'';v.n=Math.abs(dd);v.v=dd>0?vic:(run[p-2]?D(run[p-2]).code:'');
+   if(dd>=2)snsAdd(R,{t:snsF(pick(SNSP.gain2),v),k:'hype',w:1.6+dd*.3,tags:['#'+d.code,TT]});
+   else if(dd===1&&rnd()<.5)snsAdd(R,{t:snsF(pick(SNSP.gain1),v),k:'hype',w:1.1,tags:['#'+d.code]});
+   else if(dd<=-2)snsAdd(R,{t:snsF(pick(SNSP.lose2),v),k:'mad',w:1.3,tags:['#'+d.code]});
+   else if(dd===-1&&rnd()<.3)snsAdd(R,{t:snsF(pick(SNSP.lose1),v),k:'mad',w:.8})}
+  st.pos[c.id]=p;
+  if(c.stops>(st.stp[c.id]||0)){st.stp[c.id]=c.stops;const s=c.lastStop&&c.lastStop.t;v.s=s?s.toFixed(1):'';v.ty=COMP[c.tyre].n;
+   if(s&&s<2.5)snsAdd(R,{t:snsF(pick(SNSP.pitf),v),k:'hype',w:1.7,tags:['#피트스톱',TT]});else if(s&&s>3.6)snsAdd(R,{t:snsF(pick(SNSP.pits),v),k:'mad',w:1.5,tags:['#피트스톱']});else if(rnd()<.55)snsAdd(R,{t:snsF(pick(SNSP.pitn),v),k:'talk',w:.9,tags:['#박스박스']})}
+  if(c.pen&&!st.pen[c.id+':'+c.pen]){st.pen[c.id+':'+c.pen]=1;v.n=c.pen;snsAdd(R,{t:snsF(pick(SNSP.pen),v),k:'mad',w:1.6,tags:['#스튜어드','#'+d.code]})}});
+ if(R.flp&&R.flp.lap===L&&L>=6&&st.fl!==R.flp.id+':'+L){const c=R.cars.find(x=>x.id===R.flp.id);if(c&&(c.user||rnd()<.3)){st.fl=R.flp.id+':'+L;snsAdd(R,{t:snsF(pick(SNSP.fl),{c:D(c).code,lt:fmtLap(R.flp.t)}),k:'purple',w:c.user?1.8:1.1,team:c.team,tags:['#패스티스트랩','#'+D(c).code]})}}
+ if(L%3===0&&!R.flag){const u=run.find(c=>{if(!c.user)return false;const i=run.indexOf(c);return i>0&&c.T-run[i-1].T<.9});if(u){const i=run.indexOf(u);snsAdd(R,{t:snsF(pick(SNSP.battle),{a:D(u).code,b:D(run[i-1]).code,g:(u.T-run[i-1].T).toFixed(1)}),k:'talk',w:1.1,tags:['#'+D(u).code]})}}
+ if(L%7===0&&run[1]&&run[1].T-run[0].T>7&&!run[0].user)snsAdd(R,{t:snsF(pick(SNSP.dom),{c:D(run[0]).code,t:T(run[0]).name,g:(run[1].T-run[0].T).toFixed(1)}),k:'talk',w:1.2,team:run[0].team,tags:['#'+D(run[0]).code]});
+ if(R.laps-L===5)snsAdd(R,{t:pick(SNSP.late),k:'shock',w:1.8,tags:['#마지막5랩',GP]});
+ if(rnd()<.3){const uc=run.find(c=>c.user);snsAdd(R,{t:snsF(pick(SNSP.talk),{tr:tr.n,t:ut.name,c:uc?D(uc).code:D(run[0]).code}),k:'talk',w:.6,tags:[GP]})}
+ const vol=Math.round((900+(S.fans||50)*30)*(1+(R._bz||0)*.55)*(.85+rnd()*.3));R.buzz.push(vol);R._bz=0;
+ Object.keys(R.trend).forEach(k=>R.trend[k]=Math.round(R.trend[k]*.93))}
+function snsFinish(R,cls){snsL(R);const w=S.drivers[cls[0].id],wt=teamById(w.team);const mine=cls.filter(e=>S.drivers[e.id].team==='usr');const best=mine.filter(e=>e.st==='run').sort((a,b)=>a.pos-b.pos)[0];const ut=userTeam();const TT=('#'+ut.name).replace(/\s+/g,'');
+ snsAdd(R,{t:wt.user?`🏆🏆 ${w.name} 우승!!! ${ut.name} 역사 썼다`:`${w.name} 우승 🏁 ${wt.name} 오늘 완벽했다`,k:wt.user?'hype':'talk',w:wt.user?5:2.2,team:w.team,tags:['#'+w.code,'#'+TR(S.wk.track).n+'GP']});
+ if(best&&!wt.user)snsAdd(R,{t:best.pos<=3?`${ut.name} 포디움!!! P${best.pos} 울컥한다 🍾`:best.pts?`${ut.name} P${best.pos} 포인트 획득 👏 +${mine.reduce((s,e)=>s+e.pts,0)}점`:`${ut.name} P${best.pos}… 포인트까지 조금 모자랐다`,k:best.pos<=3?'hype':best.pts?'hype':'mad',w:best.pos<=3?3.5:1.6,tags:[TT]})}
+function buzzSVG(B,h){h=h||36;const a=B.slice(-40);if(a.length<2)return `<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"></svg>`;const mx=Math.max(...a),mn=Math.min(...a)*.8;
+ const pts=a.map((v,i)=>`${(i/(a.length-1)*100).toFixed(1)},${(h-2-(v-mn)/(mx-mn||1)*(h-6)).toFixed(1)}`).join(' ');
+ return `<svg viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,${h} ${pts} 100,${h}" fill="rgba(255,90,79,.15)"/><polyline points="${pts}" fill="none" stroke="#ff5a4f" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`}
+function snsPostLi(p,R,isNew){const t=p.team?teamById(p.team):null;const a=R.lap-p.l0;
+ return `<li class="${p.k}${isNew?' new':''}"><div class="sh"><span class="av" style="${t?`background:${t.color};color:${inkFor(t.color)}`:''}">${esc(p.h[0][0])}</span><b>${esc(p.h[0])}</b><span class="h">${esc(p.h[1])}</span><span class="when">${a>0?'L'+p.l0:'방금'}</span></div><div class="st">${esc(p.t)}</div><div class="sm"><span>💬 ${fmtK(p.c)}</span><span>🔁 ${fmtK(p.rt)}</span><span class="lk ${p.up?'up':''}">❤️ ${fmtK(p.lk)}${p.up?' ▲':''}</span></div></li>`}
+function snsLiveHTML(R){snsL(R);const B=R.buzz,cur=B[B.length-1]||0,prev=B[B.length-2]||cur;const tr=Object.entries(R.trend).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ return `<div class="buzz"><div><small>실시간 언급량</small><br><b>${fmtK(cur)}</b><small>/랩 ${cur>=prev?'<span style="color:#ff6b8a">▲</span>':'▼'}</small></div>${buzzSVG(B)}</div>
+  ${tr.length?`<div class="trends">${tr.map(([k,n],i)=>`<span class="${i<2?'hot':''}">${esc(k)}<small>${fmtK(n)}</small></span>`).join('')}</div>`:''}
+  <ul class="lsns">${R.sns.slice(0,16).map(p=>snsPostLi(p,R,p.l0===R.lap&&R.lap>0)).join('')||'<li class="talk"><div class="st muted">출발 전 · 타임라인이 조용합니다</div></li>'}</ul>`}
+function snsRecapHTML(){const R=S.wk&&S.wk.race;if(!R||!R.sns||!R.sns.length)return '';const top=R.sns.slice().sort((a,b)=>b.lk-a.lk).slice(0,6);const tr=Object.entries(R.trend).sort((a,b)=>b[1]-a[1]).slice(0,8);const tot=(R.buzz||[]).reduce((s,v)=>s+v,0);
+ return `<div class="card" style="margin-top:16px"><header>레이스 중 SNS · 실시간 반응 다시 보기<span class="sp"></span><span class="num" style="font-weight:600">총 언급 ${fmtK(tot)}</span></header><div class="body" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">
+  <div style="display:grid;gap:10px;align-content:start"><div class="buzz" style="grid-template-columns:auto 1fr"><div><small>랩별 언급량</small><br><b>${fmtK(Math.max(...(R.buzz||[0])))}</b><small> 최고</small></div>${buzzSVG(R.buzz||[],60)}</div><div class="trends">${tr.map(([k,n],i)=>`<span class="${i<3?'hot':''}">${esc(k)}<small>${fmtK(n)}</small></span>`).join('')}</div></div>
+  <ul class="lsns">${top.map(p=>snsPostLi(p,R,false)).join('')}</ul></div></div>`}
+
 function raceShellHTML(){
+ const rt=S.ui.rtab||'feed';const tb=(k,l)=>`<button role="tab" data-act="rtab" data-v="${k}" aria-selected="${rt===k}">${l}</button>`;
  return `<div class="hud"><div class="flag" id="flag" data-f="G"><span>GREEN</span></div>
   <div class="lapc"><span class="lbl">LAP</span><b class="num" id="lapn">0</b><span class="muted num" id="lapt">/ ${S.wk.race.laps}</span></div>
   <div><span class="lbl">레이더</span><span class="num" id="radar">—</span><div class="bar wxbar"><i id="wetbar" style="width:0"></i></div></div>
@@ -3130,28 +3366,32 @@ function raceShellHTML(){
    <div class="seg">${[1,2,4].map(s=>`<button data-act="speed" data-v="${s}" aria-pressed="${S.ui.speed===s}">${s}x</button>`).join('')}</div>
    <button class="btn" data-act="step">+1랩</button><button class="btn" data-act="simend" title="남은 결정을 엔지니어에게 맡기고 끝까지 진행">끝까지</button>
    <label class="chk"><input type="checkbox" id="autopause" ${S.ui.autoPause?'checked':''}>결정 지점 자동 정지</label><label class="chk"><input type="checkbox" id="autoresume" ${S.ui.autoResume!==false?'checked':''}>응답하면 자동 재개</label></div></div>
-  ${castHTML()}<div id="pausebar" hidden></div>
-  <div class="rg"><section class="card"><header>타이밍 타워<span class="sp"></span><div class="seg"><button data-act="gapmode" data-v="leader" aria-pressed="${S.ui.gapMode==='leader'}">리더</button><button data-act="gapmode" data-v="int" aria-pressed="${S.ui.gapMode==='int'}">앞차</button></div></header><div class="tower" id="tower"></div></section>
-  <div class="rside"><div class="mapfeed">${mapHTML()}<section class="card"><header>무전 · 레이스 컨트롤</header><ol class="feed" id="feed"></ol></section></div><div class="tord" id="tord" hidden></div><div class="ctrls" id="ctrls"></div>
-   <section class="card"><header>순위 변화 · 랩 차트</header><canvas id="lapchart" aria-label="랩별 순위 변화 차트"></canvas></section></div></div>`;
+  <div class="rgrid"><section class="card tower-card"><header>타이밍 타워<span class="sp"></span><div class="seg"><button data-act="gapmode" data-v="leader" aria-pressed="${S.ui.gapMode==='leader'}">리더</button><button data-act="gapmode" data-v="int" aria-pressed="${S.ui.gapMode==='int'}">앞차</button></div></header><div class="tower" id="tower"></div></section>
+  <div class="rcenter">${castHTML()}<div class="mapwrap"><div id="pausebar" hidden></div>${mapHTML()}</div><div class="tord" id="tord" hidden></div><div class="ctrls" id="ctrls"></div></div>
+  <aside class="rright card" aria-label="무전 · SNS · 차트"><div class="rtabs" role="tablist">${tb('feed','무전 · RC')}${tb('sns','<span class="dot"></span>SNS LIVE')}${tb('chart','랩 차트')}</div>
+   <div class="rpane" data-p="feed" ${rt==='feed'?'':'hidden'}><ol class="feed" id="feed"></ol></div>
+   <div class="rpane" data-p="sns" ${rt==='sns'?'':'hidden'}><div class="snsl" id="snsl"></div></div>
+   <div class="rpane" data-p="chart" ${rt==='chart'?'':'hidden'}><canvas id="lapchart" aria-label="랩별 순위 변화 차트"></canvas><p class="muted" style="font-size:12px;padding:0 12px">섹터 색: <b class="lt-p">보라</b> 전체 최고 · <b class="lt-g">초록</b> 개인 최고 · <b class="lt-y">노랑</b> 그 외</p></div></aside></div>`;
 }
-const ROWH=30;
+const ROWH=26;
 function buildRace(){
  const R=S.wk.race,tw=$('#tower');
  tw.style.height=(R.cars.length*ROWH)+'px';
- tw.innerHTML=R.cars.map(c=>{const d=S.drivers[c.id],t=teamById(c.team);return `<div class="tw ${c.user?'me':''}" data-id="${c.id}"><span class="p">0</span><span class="ch"></span><i class="st" style="background:${t.color}"></i><span class="d"><b>${d.code}</b><span class="pn"></span><span class="inv"></span><small>${esc(t.name)}</small></span><span class="g"></span><span class="ty"></span><span class="pt"></span></div>`}).join('');
+ tw.innerHTML=R.cars.map(c=>{const d=S.drivers[c.id],t=teamById(c.team);return `<div class="tw ${c.user?'me':''}" data-id="${c.id}"><span class="p">0</span><span class="ch"></span><i class="st" style="background:${t.color}"></i><span class="d"><b>${d.code}</b><span class="pn"></span><span class="inv"></span><small>${esc(t.name)}</small></span><span class="sx"><i></i><i></i><i></i></span><span class="g"></span><span class="ty"></span><span class="pt" hidden></span></div>`}).join('');
  $('#ctrls').innerHTML=userCars().map(c=>{const d=S.drivers[c.id];return `<div class="cc" data-car="${c.id}">
   <div class="top"><span class="pos num" data-f="pos">P0</span><div class="who"><b>#${d.num} ${esc(d.code)}</b><span class="gaps" data-f="gaps"></span></div></div>
-  <div class="tyr"><span data-f="tyre"></span><div class="bar"><i data-f="wear"></i></div><span class="num" style="font-size:12px" data-f="wearn"></span></div>
-  <div class="ln"><span class="lbl">배터리</span><span class="bat" data-f="bat"></span><span class="num muted" style="font-size:11px" data-f="last"></span></div>
-  <div class="ln"><span class="lbl">페이스</span><div class="seg" data-f="mode">${[['save','보존'],['std','표준'],['push','공격']].map(([v,l])=>`<button data-act="mode" data-i="${c.id}" data-v="${v}">${l}</button>`).join('')}</div></div>
-  <div class="ln"><span class="lbl">에너지</span><div class="seg" data-f="en">${[['save','방어'],['auto','자동'],['full','전력']].map(([v,l])=>`<button data-act="en" data-i="${c.id}" data-v="${v}">${l}</button>`).join('')}</div></div>
-  <div class="ln"><span class="lbl">피트</span><div class="pitrow" data-f="pit">${['S','M','H','I','W'].map(x=>`<button data-act="pit" data-i="${c.id}" data-v="${x}" aria-label="${COMP[x].n}로 피트">${tyreHTML(x)}</button>`).join('')}<button class="stayb" data-act="stayout" data-i="${c.id}" aria-label="스테이 아웃">STAY</button></div></div>
+  <div class="secs" data-f="secs"></div>
+  <div class="tyr"><span data-f="tyre"></span><div class="bar"><i data-f="wear"></i></div><span class="num" style="font-size:13px" data-f="wearn"></span><span class="bat" data-f="bat" title="배터리"></span></div>
+  <div class="row2"><div class="seg" data-f="mode" aria-label="페이스">${[['save','보존'],['std','표준'],['push','공격']].map(([v,l])=>`<button data-act="mode" data-i="${c.id}" data-v="${v}">${l}</button>`).join('')}</div><div class="seg" data-f="en" aria-label="에너지">${[['save','방어'],['auto','자동'],['full','전력']].map(([v,l])=>`<button data-act="en" data-i="${c.id}" data-v="${v}">${l}</button>`).join('')}</div></div>
+  <div class="pitrow" data-f="pit"><span class="lbl">BOX</span>${['S','M','H','I','W'].map(x=>`<button data-act="pit" data-i="${c.id}" data-v="${x}" aria-label="${COMP[x].n}로 피트">${tyreHTML(x)}</button>`).join('')}<button class="stayb" data-act="stayout" data-i="${c.id}" aria-label="스테이 아웃">STAY</button></div>
+  <div class="proj" data-f="proj"></div>
+  <div class="eng" data-f="eng"></div>
+  <details class="more"><summary>계획 · 무전 · 위임</summary>
   <div class="ln"><span class="lbl">계획</span><span class="planl" data-f="plan"></span></div>
   <div class="ln"><span class="lbl">무전</span><div class="dm"><select aria-label="${esc(d.code)}에게 보낼 무전">${Object.entries(DLAB).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select><button class="btn sm" data-act="dmsg" data-i="${c.id}">보내기</button></div></div>
-  <div class="proj" data-f="proj"></div>
-  <label class="chk"><input type="checkbox" data-act2="auto" data-i="${c.id}">엔지니어에게 피트 위임</label>
-  <div class="eng" data-f="eng"></div></div>`}).join('');
+  <div class="lastl" data-f="last"></div>
+  <label class="chk"><input type="checkbox" data-act2="auto" data-i="${c.id}">엔지니어에게 피트 위임</label></details></div>`}).join('');
+ {const rr=$('.rright');if(rr)rr.style.setProperty('--rh',(R.cars.length*ROWH+38)+'px')}
  sizeChart();mapInit();
 }
 function gapText(c,order,idx,tr){
@@ -3199,7 +3439,7 @@ function updateRace(){
   el.classList.toggle('out',c.st!=='run');el.classList.toggle('pitting',c.pitNow===2);
   el.querySelector('.g').textContent=gapText(c,order,i,tr);
   el.querySelector('.ty').innerHTML=c.st==='run'?`<span class="ps${c.stops?'':' z'}" title="피트 스톱 ${c.stops}회">${c.stops}</span>`+tyreHTML(c.tyre)+`<em>${c.age}</em>`:'';
-  el.querySelector('.pt').textContent=c.stops||'';
+  el.querySelector('.pt').textContent=c.stops||'';el.querySelector('.sx').innerHTML=c.st==='run'&&c.lsc?c.lsc.map(x=>`<i class="${x}"></i>`).join(''):'<i></i><i></i><i></i>';
   el.querySelector('.pn').textContent=c.pen?'+'+c.pen+'s':'';el.querySelector('.inv').textContent=c.inv&&c.st==='run'?'조사':'';
  });
  R.prevPos={};
@@ -3228,7 +3468,7 @@ function updateRace(){
   q('pos').textContent=c.st==='run'?'P'+(i+1):'—';
   const a=order[i-1],b=order[i+1];
   q('gaps').textContent=c.st!=='run'?'':`${a?'앞 '+nm(a)+' '+(c.T-a.T).toFixed(1)+'s':'선두'}  ·  ${b?'뒤 '+nm(b)+' '+(b.T-c.T).toFixed(1)+'s':'—'}`;
-  q('tyre').innerHTML=tyreHTML(c.tyre,'lg');
+  q('tyre').innerHTML=tyreHTML(c.tyre,'lg');q('secs').innerHTML=secsHTML(c);
   const wp=Math.round(c.wear*100);const wi=q('wear');wi.style.width=Math.min(100,wp)+'%';wi.className=wp>=85?'w3':wp>=65?'w2':'';
   q('wearn').textContent=(c.tyre==='I'||c.tyre==='W')?c.age+'랩':wp+'% · '+c.age+'랩';
   q('bat').innerHTML=[0,1,2,3].map(k=>`<i class="${c.bat>k+.5?'on':''}"></i>`).join('');
@@ -3243,6 +3483,7 @@ function updateRace(){
   if(!timer&&R.lap&&!R.done&&c.st==='run'&&!R.red){q('eng').className='';q('eng').innerHTML=adviceHTML(c)}else{q('eng').className='eng';q('eng').textContent=engineerLine(c,R,tr)}
  });
  $('#feed').innerHTML=R.feed.slice(0,40).map(x=>`<li class="${x.k}"><span class="l">L${x.l}</span><span class="t" data-who="${esc(x.w||'')}">${esc(x.t)}</span></li>`).join('');
+ {const sl=$('#snsl');if(sl)sl.innerHTML=snsLiveHTML(R)}
  drawChart();
 }
 let chartW=0;
@@ -3268,7 +3509,7 @@ function resultHTML(){
  return `<div class="card" style="margin-bottom:16px"><div class="body row-flex" style="justify-content:space-between">
   <div class="row-flex">${mine.map(e=>`<div><span class="lbl">${S.drivers[e.id].code}</span><div style="font-family:var(--f-disp);font-weight:900;font-size:28px;line-height:1">${e.st==='run'?'P'+e.pos:e.st==='dsq'?'DSQ':'DNF'}</div></div>`).join('')}
   <div><span class="lbl">팀 포인트</span><div style="font-family:var(--f-disp);font-weight:900;font-size:28px;line-height:1">+${tp}</div></div><div><span class="lbl">개발 예산</span><div style="font-family:var(--f-disp);font-weight:900;font-size:28px;line-height:1">+${r.earn}</div>${r.spay?`<small class="muted">스폰서 +${r.spay} 포함</small>`:''}</div></div>
-  <div class="row-flex"><button class="btn" data-act="tab" data-v="commits">커밋 보기</button><button class="btn" data-act="tab" data-v="pulls">업그레이드</button><button class="btn red big" data-act="next">${S.cur+1<S.cal.length?'다음 그랑프리':'시즌 마무리'}</button></div></div></div>
+  <div class="row-flex"><button class="btn" data-act="tab" data-v="commits">타임라인 보기</button><button class="btn" data-act="tab" data-v="pulls">업그레이드</button><button class="btn red big" data-act="next">${S.cur+1<S.cal.length?'다음 그랑프리':'시즌 마무리'}</button></div></div></div>
   ${dotdHTML(r)}${ivHTML(r)}${raceReactHTML(r)}${paddockSNSHTML(r)}<div class="card"><header>${esc(tr.n)} 그랑프리 · 최종 결과</header><div class="tscroll"><table><thead><tr><th>P</th><th>드라이버</th><th>팀</th><th>그리드</th><th>±</th><th>기록</th><th>타이어</th><th>PTS</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 function releaseHTML(){
@@ -3289,7 +3530,7 @@ function newSeason(){
  S.year++;S.cur=0;S.results=[];S.wk=null;S.pending=[];S.lastMerge=null;
  S.teams.forEach((t,_,a)=>{if(!t.user)t.perf=clamp(t.perf-1.4-(t.perf-86)*.18-(st.tm[0].id===t.id?1:0)+gauss()*.8,72,95)});
  const moves=applySummer();const dmk=driverMarket();
- addCommit({kind:'init',msg:`season-${S.year} 브랜치 시작`,body:`v${S.year-1}.0 릴리스 · 컨스트럭터 P${pos}`+(moves.length?'\n'+moves.join('\n'):'')});
+ addCommit({kind:'init',msg:`${S.year} 시즌 개막`,body:`${S.year-1} 시즌 종료 · 컨스트럭터 P${pos}`+(moves.length?'\n'+moves.join('\n'):'')});
  if(dmk.length)addCommit({kind:'init',msg:`${S.year} 드라이버 시장 · 은퇴와 승격`,body:dmk.join('\n')});
  if(carry)addCommit({kind:'init',msg:`${S.year} 신차 공개 · 업그레이드 초기화`,body:['지난 시즌 업그레이드 레벨이 모두 Lv.0으로 돌아갑니다.'].concat(carryLines(carry),carry.length?[]:['지난 시즌 병합한 업그레이드 없음']).join('\n')});
  seasonStartMgmt();
@@ -3325,18 +3566,18 @@ function commitHTML(c){
    <div><div class="lbl">TOP 10</div><ol class="top10">${b.cls.map(([id,p,tid],i)=>{const d=S.drivers[id]||{code:'???'},t=teamById(tid)||teamById(d.team)||RET_T;return `<li class="${t.user?'me':''}"><span class="num">${i+1}</span><span class="stripe" style="background:${t.color}"></span><b>${esc(d.code)}</b><span class="muted">${esc(t.name)}</span><span class="num">${p}</span></li>`}).join('')}</ol></div></div>
    ${b.events.length?`<div><div class="lbl" style="margin-bottom:4px">주요 장면</div><ul class="cev">${b.events.map(x=>{const mm=String(x).match(/^L(\d+)\s+(.*)$/);return `<li>${mm?`<span class="num">${mm[1]}랩</span><span>${esc(mm[2])}</span>`:`<span></span><span>${esc(x)}</span>`}</li>`}).join('')}</ul></div>`:''}`;
  }else if(c.kind==='merge'){const mm=String(c.msg).match(/#(\d+):\s*(.*)$/);const u=UPG.find(x=>x.id===c.upg);const L=lines(c.body);
-  top=`<span class="ck pr">PR #${mm?mm[1]:''}</span><b class="ct">${esc(mm?mm[2]:c.msg)}</b><span class="tag ${c.tagc||'merged'}">${esc(c.tag||'MERGED')}</span>`;
+  top=`<span class="ck pr">#${mm?mm[1]:''}</span><b class="ct">${esc(mm?mm[2]:c.msg)}</b><span class="tag ${c.tagc||'merged'}">${esc(TAGK[c.tag]||c.tag||'투입')}</span>`;
   sub=`<div class="csub">${esc(L[0]||'')}${u?` · <span class="muted">${esc(UPGX[u.id].where)}</span>`:''}</div>`;
   right=u?`<span class="cpart"><svg viewBox="0 0 16 16" aria-hidden="true">${PART_IC[u.id]}</svg></span>`:'';
   body=`<ul class="cli">${L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;
  }else if(c.kind==='sponsor'){const sp=spById(c.sid);const L=lines(c.body);
-  top=`<span class="ck sp">SPONSOR</span><b class="ct">${esc(String(c.msg).replace(/^Sponsor:\s*/,''))}</b>`;
+  top=`<span class="ck sp">스폰서</span><b class="ct">${esc(String(c.msg).replace(/^Sponsor:\s*/,''))}</b>`;
   sub=`<div class="csub">${esc(L[0]||'')}</div>`;right=sp?sponLogo(sp):'';
   body=`<ul class="cli">${L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;
  }else{const L=lines(typeof c.body==='string'?c.body:'');
-  top=`<span class="ck tm">TEAM</span><b class="ct">${esc(c.msg)}</b>`;sub=`<div class="csub">${esc(L[0]||'')}</div>`;
+  top=`<span class="ck tm">팀</span><b class="ct">${esc(legacyMsg(c.msg))}</b>`;sub=`<div class="csub">${esc(L[0]||'')}</div>`;
   body=`<ul class="cli">${L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;}
- return `<li class="tli" data-k="${k}">${icon}<details class="ci"><summary><div class="cmain"><div class="ctop">${top}</div>${sub}<div class="cmeta">${esc(S.owner)} · ${when} · <span class="mono">${c.hash}</span></div></div><div class="cright">${right}<span class="chev" aria-hidden="true">▾</span></div></summary><div class="cbody">${body}</div></details></li>`;
+ return `<li class="tli" data-k="${k}">${icon}<details class="ci"><summary><div class="cmain"><div class="ctop">${top}</div>${sub}<div class="cmeta">${when}</div></div><div class="cright">${right}<span class="chev" aria-hidden="true">▾</span></div></summary><div class="cbody">${body}</div></details></li>`;
 }
 /* 차량 구간별 프로필: 우리 차 vs 그리드 평균·최고 */
 function profileHTML(){const ut=userTeam();const all=S.teams.map(t=>({t,p:profOf(t),o:perfOf(t)}));const nx=S.cur<S.cal.length?S.cal[S.cur]:null;const w=nx&&TW[nx];
@@ -3349,11 +3590,11 @@ function viewPulls(m){
  const live=S.wk&&(S.wk.phase==='race'||S.wk.phase==='sprint');const cap=DF().cap||2;const proj=S.proj||[],ci=S.ci||[];S.ui.risk=S.ui.risk||{};S.ui.focus=S.ui.focus||{};
  const head=`<div class="budget"><div><span class="lbl">개발 예산</span><b class="num">${S.budget}</b></div><div><span class="lbl">풍동·CFD 시간</span><b class="num">${S.atr||0}h</b><small class="muted">라운드당 +${atrPerRound()}h · 최대 ${ATR_CAP}h</small></div><div><span class="lbl">설계 부서</span><b class="num">${proj.length} / ${cap}</b></div>
   <span class="muted" style="font-size:13px">돈만으로는 개발되지 않습니다. 설계마다 예산과 풍동 시간이 들고, 몇 라운드 뒤에야 결과가 나오며, 풍동과 실제 트랙이 어긋나면 실패할 수 있습니다. 컨스트럭터 순위가 높을수록 풍동 시간이 줄어듭니다(현재 ×${(2.05-atrMul()).toFixed(2)}). 같은 부품을 개발할수록 노하우가 쌓여 결과가 안정됩니다.${live?' 결승 진행 중에는 새 설계를 시작할 수 없습니다.':''}</span></div>`;
- const ciHTML=ci.length?`<div class="card prs" style="margin-top:16px"><header>CI 실패 · 결정 필요<span class="sp"></span>${ci.length}</header>${ci.map(p=>{const u=UPG.find(x=>x.id===p.id);const fc=Math.ceil(p.cost*.4);return `<div class="prj"><div class="t"><span class="tag fail" style="margin:0 6px 0 0">CI FAILED</span><b>#${p.no} ${esc(u.t)}</b> <span class="muted">${RISK[p.rk].n}${p.fc?' · '+FOCUS[p.fc].n:''}</span></div>
+ const ciHTML=ci.length?`<div class="card prs" style="margin-top:16px"><header>상관성 실패 · 결정 필요<span class="sp"></span>${ci.length}</header>${ci.map(p=>{const u=UPG.find(x=>x.id===p.id);const fc=Math.ceil(p.cost*.4);return `<div class="prj"><div class="t"><span class="tag fail" style="margin:0 6px 0 0">상관성 실패</span><b>#${p.no} ${esc(u.t)}</b> <span class="muted">${RISK[p.rk].n}${p.fc?' · '+FOCUS[p.fc].n:''}</span></div>
    <small class="muted">풍동 결과가 트랙에서 재현되지 않습니다. 그대로 장착하면 효과 ${Math.round(p.m*100)}% (성능 손실).</small>
    <div class="ctl"><button class="btn" data-act="ci" data-i="${p.no}" data-v="revert">되돌리기 · 풍동 ${Math.round(p.atr*.4)}h 환급</button><button class="btn primary" data-act="ci" data-i="${p.no}" data-v="fix" ${S.budget<fc||!slotsLeft()?'disabled':''}>수정 패치 · 예산 ${fc} · 1라운드</button><button class="btn" data-act="ci" data-i="${p.no}" data-v="ship">그래도 장착</button></div></div>`}).join('')}</div>`:'';
  const progHTML=`<div class="card prs" style="margin-top:16px"><header>설계 진행 중<span class="sp"></span>${proj.length} / ${cap}</header>${proj.length?proj.map(p=>{const u=UPG.find(x=>x.id===p.id);const r=riskNow(p.id,p.rk);const pv=upgPreview(p.id,p.rk,p.fc);const step=p.need-p.left;
-   return `<div class="prj"><div class="t"><span class="tag open" style="margin:0 6px 0 0">OPEN</span><b>#${p.no} ${esc(u.t)}${p.fix?' · 수정 패치':''}</b> <span class="muted">${RISK[p.rk].n}${p.fc?' · '+FOCUS[p.fc].n:''}</span></div>
+   return `<div class="prj"><div class="t"><span class="tag open" style="margin:0 6px 0 0">진행 중</span><b>#${p.no} ${esc(u.t)}${p.fix?' · 수정 패치':''}</b> <span class="muted">${RISK[p.rk].n}${p.fc?' · '+FOCUS[p.fc].n:''}</span></div>
    <div class="pbar"><i style="width:${Math.round(step/p.need*100)}%"></i></div>
    <small class="muted">${step}/${p.need} 라운드 · ${p.left}라운드 뒤 결과 판정 · ${p.fix?'성공 시 기대치의 약 65%':`기대 ${esc(pv.fx)} · 실패 확률 약 ${Math.round(r.fail*100)}%`}</small></div>`}).join(''):'<div class="body muted">진행 중인 설계가 없습니다.</div>'}</div>`;
  const openHTML=`<div class="card prs" style="margin-top:16px"><header>새 설계 시작<span class="sp"></span></header>${UPG.map(u=>{const lv=lvl(u.id);const pend=(S.pending||[]).filter(p=>p.id===u.id).length;if(lv+pend>=u.max)return '';const busy=projOf(u.id)||ci.some(x=>x.id===u.id);
@@ -3367,7 +3608,7 @@ function viewPulls(m){
     <small>기대 ${esc(mid.fx)}${mid.dp>0?` · 차량 성능 +${lo.dp.toFixed(2)} ~ +${hi.dp.toFixed(2)} (랩당 −${(lo.dp*.06).toFixed(3)} ~ −${(hi.dp*.06).toFixed(3)}초)`:''} · 실패 확률 ${Math.round(R.fail*100)}%</small>
     <div class="ctl"><button class="btn primary" data-act="propen" data-v="${u.id}" ${why?'disabled':''}>설계 시작 · 예산 ${cost} · 풍동 ${atr}h · ${need}라운드</button>${why?`<small class="muted">${esc(why)}</small>`:''}</div></div>`}).join('')}</div>`;
  m.innerHTML=head+mergeReportHTML()+devPanelHTML()+profileHTML()+ciHTML+progHTML+openHTML+
- `<div class="card prs" style="margin-top:16px"><header>Merged · season-${S.year}<span class="sp"></span>${S.merged.filter(x=>x.year===S.year).length}</header>${S.merged.some(x=>x.year===S.year)?S.merged.filter(x=>x.year===S.year).reverse().map(x=>`<div class="pr"><svg viewBox="0 0 16 16" width="16" height="16" class="ic-merged" aria-hidden="true">${ICON.pulls}</svg><div><div class="t">#${x.no} ${esc(x.t)} v${x.lv}</div><small>season-${x.year} · R${x.round} 후 판정 · ${x.rk?RISK[x.rk].n+(x.fc?' · '+FOCUS[x.fc].n:'')+' · 기대 대비 '+Math.round(x.m/RISK[x.rk].mu*100)+'%':esc(UPG.find(u=>u.id===x.id).d)}</small></div><span></span></div>`).join(''):`<div class="body muted">${S.year} 신차에 아직 장착한 업그레이드가 없습니다.${S.seasons.length?' 지난 시즌 업그레이드는 신차 기본 사양에 일부 승계됐고, 레벨은 Lv.0부터 다시 시작합니다.':''}</div>`}</div>`;
+ `<div class="card prs" style="margin-top:16px"><header>${S.year} 투입 완료<span class="sp"></span>${S.merged.filter(x=>x.year===S.year).length}</header>${S.merged.some(x=>x.year===S.year)?S.merged.filter(x=>x.year===S.year).reverse().map(x=>`<div class="pr"><svg viewBox="0 0 16 16" width="16" height="16" class="ic-merged" aria-hidden="true">${ICON.pulls}</svg><div><div class="t">#${x.no} ${esc(x.t)} v${x.lv}</div><small>season-${x.year} · R${x.round} 후 판정 · ${x.rk?RISK[x.rk].n+(x.fc?' · '+FOCUS[x.fc].n:'')+' · 기대 대비 '+Math.round(x.m/RISK[x.rk].mu*100)+'%':esc(UPG.find(u=>u.id===x.id).d)}</small></div><span></span></div>`).join(''):`<div class="body muted">${S.year} 신차에 아직 장착한 업그레이드가 없습니다.${S.seasons.length?' 지난 시즌 업그레이드는 신차 기본 사양에 일부 승계됐고, 레벨은 Lv.0부터 다시 시작합니다.':''}</div>`}</div>`;
 }
 /* ===== 개발 파이프라인: 설계(PR 오픈) → 풍동·다이노(CI) → 결과 판정 → 장착 ===== */
 function startProject(id){const u=UPG.find(x=>x.id===id);const rk=(S.ui.risk||{})[id]||'std',fc=id==='aero'?((S.ui.focus||{}).aero||'bal'):null;
@@ -3375,7 +3616,7 @@ function startProject(id){const u=UPG.find(x=>x.id===id);const rk=(S.ui.risk||{}
  if(live||S.budget<cost||(S.atr||0)<atr||!slotsLeft()||projOf(id)||(S.ci||[]).some(x=>x.id===id)||lvl(id)+(S.pending||[]).filter(p=>p.id===id).length>=u.max)return;
  spend(cost);S.atr-=atr;const need=needRounds(u,rk);const no=S.prNo++;
  (S.proj=S.proj||[]).push({no,id,rk,fc,need,left:need,cost,atr,y:S.year,r:S.cur+1});
- addCommit({kind:'merge',upg:id,tag:'OPEN',tagc:'open',msg:`Open pull request #${no}: ${u.t} v${lvl(id)+1}`,body:`설계 시작 · ${RISK[rk].n}${fc?' · 방향 '+FOCUS[fc].n:''} · ${need}라운드 소요\n예산 −${cost} · 풍동·CFD −${atr}h → 남은 예산 ${S.budget} · 풍동 ${S.atr}h`});
+ addCommit({kind:'merge',upg:id,tag:'진행 중',tagc:'open',msg:`개발 착수 #${no}: ${u.t} v${lvl(id)+1}`,body:`설계 시작 · ${RISK[rk].n}${fc?' · 방향 '+FOCUS[fc].n:''} · ${need}라운드 소요\n예산 −${cost} · 풍동·CFD −${atr}h → 남은 예산 ${S.budget} · 풍동 ${S.atr}h`});
  save();render()}
 function sampleMult(p){const r=riskNow(p.id,p.rk);if(p.fix)return rnd()<.05?{fail:true,m:-(.1+rnd()*.2)}:{fail:false,m:clamp(.65+gauss()*.15,.3,1)};
  if(rnd()<r.fail)return{fail:true,m:-(.15+rnd()*.35)};return{fail:false,m:clamp(r.mu+gauss()*r.sd*(1+.4*(p.rk==='agg')),.25,2.2)}}
@@ -3388,16 +3629,16 @@ function applyUpg(p,m){const u=UPG.find(x=>x.id===p.id),ut=userTeam();const pv=u
  const exp=RISK[p.rk].mu;const verdict=m>=exp*1.15?'기대 이상':m>=exp*.85?'기대 수준':m>0?'기대 이하':'역효과';
  S.lastMerge={no:p.no,id:k,t:u.t,lv,b:fm(st0.cur[k]),a:fm(st1.cur[k]),p0:st0.perf,p1:st1.perf,dp:st1.perf-st0.perf,r0:pv.r0,r1:pv.r1,laps:pv.laps,fx:pv.fx,note:pick(DEVNOTE[k]),round:S.cur+1,m,exp,verdict,rk:p.rk,fc:p.fc};
  (S.pending=S.pending||[]).push({id:k,t:u.t,lv,dp:st1.perf-st0.perf});
- addCommit({kind:'merge',upg:k,msg:`Merge pull request #${p.no}: ${u.t} v${lv}`,body:`CI 통과 · ${verdict} (기대 대비 ${Math.round(m/exp*100)}%)\n${RISK[p.rk].n}${p.fc?' · '+FOCUS[p.fc].n:''} · ${pv.fx}`})}
+ addCommit({kind:'merge',upg:k,msg:`업그레이드 투입 #${p.no}: ${u.t} v${lv}`,body:`트랙 검증 통과 · ${verdict} (기대 대비 ${Math.round(m/exp*100)}%)\n${RISK[p.rk].n}${p.fc?' · '+FOCUS[p.fc].n:''} · ${pv.fx}`})}
 /* 라운드가 끝날 때마다: 풍동 시간 지급, 설계 진행, 끝난 설계는 결과 판정 */
 function devTick(){S.atr=Math.min(ATR_CAP,(S.atr||0)+atrPerRound());const done=[];
  (S.proj||[]).forEach(p=>{p.left--;if(p.left<=0)done.push(p)});S.proj=(S.proj||[]).filter(p=>p.left>0);
  done.forEach(p=>{const r=sampleMult(p);const u=UPG.find(x=>x.id===p.id);
-  if(r.fail){(S.ci=S.ci||[]).push({...p,m:r.m});addCommit({kind:'merge',upg:p.id,tag:'CI FAILED',tagc:'fail',msg:`CI failed #${p.no}: ${u.t}`,body:`풍동·트랙 상관성 불일치 · 장착하면 효과 ${Math.round(r.m*100)}% (역효과)\n풀 리퀘스트 탭에서 되돌리기 또는 수정 패치를 결정하세요`})}
+  if(r.fail){(S.ci=S.ci||[]).push({...p,m:r.m});addCommit({kind:'merge',upg:p.id,tag:'상관성 실패',tagc:'fail',msg:`상관성 실패 #${p.no}: ${u.t}`,body:`풍동·트랙 상관성 불일치 · 장착하면 효과 ${Math.round(r.m*100)}% (역효과)\n차량 개발 탭에서 되돌리기 또는 수정 패치를 결정하세요`})}
   else applyUpg(p,r.m)})}
 function ciAct(no,act){const i=(S.ci||[]).findIndex(x=>x.no===+no);if(i<0)return;const p=S.ci[i];const u=UPG.find(x=>x.id===p.id);
- if(act==='revert'){S.ci.splice(i,1);const back=Math.round(p.atr*.4);S.atr=Math.min(ATR_CAP,(S.atr||0)+back);addCommit({kind:'merge',upg:p.id,tag:'REVERTED',tagc:'fail',msg:`Revert #${p.no}: ${u.t}`,body:`장착 취소 · 데이터 일부 재활용으로 풍동 ${back}h 환급`})}
- else if(act==='fix'){const c=Math.ceil(p.cost*.4);if(S.budget<c||!slotsLeft())return;spend(c);S.ci.splice(i,1);(S.proj=S.proj||[]).push({...p,fix:true,left:1,need:1});addCommit({kind:'merge',upg:p.id,tag:'OPEN',tagc:'open',msg:`Hotfix #${p.no}: ${u.t}`,body:`상관성 수정 패치 · 1라운드 · 예산 −${c}\n성공해도 원래 기대치의 약 65%`})}
+ if(act==='revert'){S.ci.splice(i,1);const back=Math.round(p.atr*.4);S.atr=Math.min(ATR_CAP,(S.atr||0)+back);addCommit({kind:'merge',upg:p.id,tag:'취소',tagc:'fail',msg:`장착 취소 #${p.no}: ${u.t}`,body:`장착 취소 · 데이터 일부 재활용으로 풍동 ${back}h 환급`})}
+ else if(act==='fix'){const c=Math.ceil(p.cost*.4);if(S.budget<c||!slotsLeft())return;spend(c);S.ci.splice(i,1);(S.proj=S.proj||[]).push({...p,fix:true,left:1,need:1});addCommit({kind:'merge',upg:p.id,tag:'진행 중',tagc:'open',msg:`수정 패치 #${p.no}: ${u.t}`,body:`상관성 수정 패치 · 1라운드 · 예산 −${c}\n성공해도 원래 기대치의 약 65%`})}
  else if(act==='ship'){S.ci.splice(i,1);applyUpg(p,p.m)}
  save();render()}
 function lineChart(series,labels){
@@ -3546,6 +3787,7 @@ document.addEventListener('click',e=>{
    if(car.pitReq){const dry=['S','M','H'];if(dry.includes(v)&&!car.used.includes('I')&&!car.used.includes('W')&&car.used.every(x=>x===v)&&R.laps-R.lap<15)log('radio',`${cd(car)} 엔지니어: ${COMP[v].n}만 쓰면 두 컴파운드 규정 위반입니다. 다른 컴파운드를 권합니다.`);else log('radio',`${cd(car)} 이번 랩 박스, ${COMP[v].n} 준비`)}
    updateRace();break;
   case 'pitcancel':if(car.planPend&&car.plan&&car.plan.idx<car.plan.laps.length){car.plan.laps[car.plan.idx]=Math.min(R.laps-1,R.lap+2);log('radio',`${cd(car)} 계획 박스 연기 → L${car.plan.laps[car.plan.idx]}`)}car.pitReq=null;car.planPend=false;updateRace();break;
+  case 'rtab':S.ui.rtab=v;$$('.rtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));$$('.rpane').forEach(p=>p.hidden=p.dataset.p!==v);if(v==='chart')sizeChart();updateRace();break;
   case 'gapmode':S.ui.gapMode=v;$$('[data-act="gapmode"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));updateRace();break;
   case 'redty':R.redTyre=R.redTyre||{};R.redTyre[i]=v;updateRace();break;
   case 'redgo':applyRed();updateRace();break;
@@ -3770,10 +4012,10 @@ function buildReview(pos){const M=S.mg;const tn=teamDisp();const res=S.results;l
  res.forEach(r=>{const mine=r.cls.filter(e=>S.drivers[e.id].team==='usr');const tp=mine.reduce((s,e)=>s+e.pts,0);const b=Math.min(...mine.map(e=>e.st==='run'?e.pos:99));
   if(!best||b<best.b)best={b,r:r.round,tr:r.track};if(!worst||tp<worst.tp)worst={tp,r:r.round,tr:r.track};const d=mine.filter(e=>e.st!=='run').length;dnf+=d;if(d>=2)ddnf++;
   mine.forEach(e=>{if(e.st==='run'){const g=e.grid-e.pos;if(!mover||g>mover.g)mover={g,id:e.id,r:r.round,tr:r.track}}})});
- const rv=Object.entries(M.rt).sort((a,b)=>b[1]-a[1])[0];const merged=S.merged.filter(m=>m.year===S.year);const ci=S.commits.filter(c=>c.year===S.year&&c.tag==='CI FAILED').length;
+ const rv=Object.entries(M.rt).sort((a,b)=>b[1]-a[1])[0];const merged=S.merged.filter(m=>m.year===S.year);const ci=S.commits.filter(c=>c.year===S.year&&(c.tag==='CI FAILED'||c.tag==='상관성 실패')).length;
  const pen=M.ev.filter(e=>e.y===S.year&&e.k==='pen').length,ord=M.ev.filter(e=>e.y===S.year&&e.k==='order').length;
  const L=[];if(best&&best.b<99)L.push(`최고 성적 P${best.b} · R${best.r} ${TR(best.tr).n}`);if(mover&&mover.g>0)L.push(`최고의 추월 레이스: ${S.drivers[mover.id].code} ${mover.g}계단 상승 (R${mover.r} ${TR(mover.tr).n})`);if(worst)L.push(`가장 힘든 주말: R${worst.r} ${TR(worst.tr).n} (${worst.tp}점)`);
- L.push(`리타이어 ${dnf}회${ddnf?` · 더블 리타이어 ${ddnf}회`:''} · 그리드 페널티 ${pen}회 · 팀 오더 ${ord}회`);L.push(`업그레이드 장착 ${merged.length}건 · CI 실패 ${ci}건`);if(rv&&rv[1]>=30)L.push(`올해의 라이벌: ${teamById(rv[0]).name} (긴장도 ${rv[1]})`);
+ L.push(`리타이어 ${dnf}회${ddnf?` · 더블 리타이어 ${ddnf}회`:''} · 그리드 페널티 ${pen}회 · 팀 오더 ${ord}회`);L.push(`업그레이드 장착 ${merged.length}건 · 상관성 실패 ${ci}건`);if(rv&&rv[1]>=30)L.push(`올해의 라이벌: ${teamById(rv[0]).name} (긴장도 ${rv[1]})`);
  return{y:S.year,pos,goal:M.bd.goal,conf:M.bd.conf,L,ms:M.ms.filter(m=>m.y===S.year).map(m=>m.t)}}
 function reviewsHTML(){const M=S.mg;if(!M)return '';const ys=Object.keys(M.rev||{}).sort((a,b)=>b-a);const ms=M.ms||[];if(!ys.length&&!ms.length)return '';
  return `<div class="ins" style="margin-top:16px">${ys.map(y=>{const v=M.rev[y];return `<section class="card"><header>${y} 시즌 리뷰<span class="sp"></span><span class="pill" style="border-color:${v.pos<=v.goal?'var(--good)':'var(--bad)'}">P${v.pos} · 목표 P${v.goal} ${v.pos<=v.goal?'달성':'미달'}</span></header><div class="body"><ul class="news">${v.L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>${v.ms.length?`<div class="ph-chips">${v.ms.map(t=>`<span class="pill">🏁 ${esc(t)}</span>`).join('')}</div>`:''}</div></section>`}).join('')}
@@ -3883,7 +4125,7 @@ function viewMgmt(m){initMgmt();const M=S.mg,B=M.bd,ut=userTeam(),pos=S.results.
  m.innerHTML=`<div class="mgg">${board}${staff}${puH}<div class="pdk-2">${fac}${sp}</div><div class="pdk-2">${drv}${rtH}</div>${regH}</div>`}
 function overHTML(){const o=S.over;return `<div class="card over"><div class="body"><div class="rd" style="color:var(--f1red);font-family:var(--f-disp);font-weight:900">GAME OVER</div><h2 style="margin:6px 0">감독 경질</h2><p>${esc(o.why)}</p>
  <p class="muted">${o.y} 시즌 R${o.r} 시점 · 컨스트럭터 P${o.pos} (목표 P${o.goal}) · ${o.pts}점</p>
- <div class="row-flex" style="gap:8px"><button class="btn" data-act="tab" data-v="records">기록실 보기</button><button class="btn" data-act="tab" data-v="commits">커밋 보기</button><button class="btn red big" data-act="overnew">새 팀으로 다시 시작</button></div></div></div>`}
+ <div class="row-flex" style="gap:8px"><button class="btn" data-act="tab" data-v="records">기록실 보기</button><button class="btn" data-act="tab" data-v="commits">타임라인 보기</button><button class="btn red big" data-act="overnew">새 팀으로 다시 시작</button></div></div></div>`}
 RADIO.lowmor=['솔직히 오늘 팀이 저를 믿는지 모르겠어요','전략, 또 저한테 불리하게 가는 건 아니죠?','알겠어요. 시키는 대로 할게요.','차 느낌이 안 좋아요. 집중이 잘 안 돼요'];
 
 {const _vr=viewRecords;viewRecords=function(m){_vr(m);m.insertAdjacentHTML('beforeend',reviewsHTML())}}
